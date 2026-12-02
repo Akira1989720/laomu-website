@@ -84,15 +84,42 @@ components:
         label: false
         type: text
       - { name: style, component: textStyle }
+  paragraphRequired:          # 多行文字（必填，按 Enter 換行）
+    type: object
+    fields:
+      - name: text
+        label: false
+        type: text
+        required: true
+      - { name: style, component: textStyle }
+  lineShort:                  # 短文字（必填，最多 12 字）：版面設計為一行的小字
+    type: object
+    fields:
+      - name: text
+        label: false
+        type: string
+        required: true
+        options: { maxlength: 12 }
+      - { name: style, component: textStyle }
+  lineShortOptional:          # 短文字（可留空，最多 16 字）
+    type: object
+    fields:
+      - name: text
+        label: false
+        type: string
+        options: { maxlength: 16 }
+      - { name: style, component: textStyle }
   eyebrow:                    # 區塊小標：英文＋中文
     type: object
     fields:
       - name: en
         label: 英文
         type: string
+        options: { maxlength: 30 }
       - name: zh
         label: 中文
         type: string
+        options: { maxlength: 10 }
 
 content:
   # ───────── 首頁內容 ─────────
@@ -108,21 +135,21 @@ content:
         fields:
           - name: kicker
             label: 最上方小字（服務類別）
-            description: 1～4 項，網站上會自動用「／」隔開
-            component: line
+            description: 1～4 項，每項最多 12 字，網站上會自動用「／」隔開
+            component: lineShort
             list: { min: 1, max: 4 }
           - name: title
             label: 大標題
             type: object
             fields:
-              - { name: line, label: 第一行, component: line }
-              - { name: emphasis, label: 強調句（綠色大字）, component: lineOptional, description: 可留空 }
+              - { name: line, label: 第一行, component: line, description: 字級很大，建議 3～5 字 }
+              - { name: emphasis, label: 強調句（綠色大字）, component: lineOptional, description: 可留空。字級很大，建議 3～5 字 }
           - { name: subtitle, label: 副標題, component: paragraph }
           - { name: body, label: 介紹文字, component: paragraph, description: 按 Enter 可換行（手機版會自動合併成一段） }
-          - { name: primaryButton, label: 黃色按鈕文字, type: string, required: true, description: 按鈕連到官方 LINE（連結在「網站共用設定」） }
-          - { name: secondaryLink, label: 按鈕旁連結文字, type: string, required: true, description: 連到首頁的精選現場 }
-          - { name: signature, label: 照片下方英文署名, component: lineOptional }
-          - { name: captionLabel, label: 照片下方小字, component: lineOptional }
+          - { name: primaryButton, label: 黃色按鈕文字, type: string, required: true, options: { maxlength: 14 }, description: 最多 14 字。按鈕連到官方 LINE（連結在「網站共用設定」） }
+          - { name: secondaryLink, label: 按鈕旁連結文字, type: string, required: true, options: { maxlength: 10 }, description: 最多 10 字。連到首頁的精選現場 }
+          - { name: signature, label: 照片下方英文署名, component: lineShortOptional, description: 最多 16 字 }
+          - { name: captionLabel, label: 照片下方小字, component: lineShortOptional, description: 最多 16 字，建議 4～6 字 }
       - name: disciplines
         label: 四大能力（主視覺下方的色塊條）
         description: 固定 4 項，色塊顏色依序為珊瑚橘、天藍、薰衣草紫、黃
@@ -135,7 +162,7 @@ content:
         fields:
           - { name: eyebrow, label: 區塊小標, component: eyebrow }
           - { name: title, label: 標題, component: line }
-          - { name: viewAll, label: 「查看全部」連結文字, type: string, required: true }
+          - { name: viewAll, label: 「查看全部」連結文字, type: string, required: true, options: { maxlength: 10 } }
       - name: services
         label: 服務項目
         type: object
@@ -177,16 +204,17 @@ content:
           - { name: title, label: 標題, component: line }
           - name: steps
             label: 步驟（固定 4 個，編號 01～04 自動產生）
-            component: line
+            description: 每步最多 12 字
+            component: lineShort
             list: { min: 4, max: 4 }
       - name: contact
         label: 聯絡我們
         type: object
         fields:
           - { name: eyebrow, label: 區塊小標, component: eyebrow }
-          - { name: title, label: 標題, component: line }
-          - { name: button, label: 黃色按鈕文字, type: string, required: true }
-          - { name: lineLinkText, label: LINE 連結文字, type: string, required: true }
+          - { name: title, label: 標題, component: paragraphRequired, description: 按 Enter 可指定換行位置（例如在「，」後面換行） }
+          - { name: button, label: 黃色按鈕文字, type: string, required: true, options: { maxlength: 18 } }
+          - { name: lineLinkText, label: LINE 連結文字, type: string, required: true, options: { maxlength: 14 } }
 
   # ───────── 作品列表頁 ─────────
   - name: works-page
@@ -198,7 +226,7 @@ content:
       - { name: description, label: 頁面描述（Google 搜尋結果會顯示）, type: text }
       - { name: eyebrow, label: 區塊小標, component: eyebrow }
       - { name: title, label: 大標題, component: line }
-      - { name: emptyMessage, label: 篩選後沒有案例時的提示, type: string }
+      - { name: emptyMessage, label: 篩選後沒有案例時的提示, type: string, options: { maxlength: 40 } }
 
   # ───────── 案例 ─────────
   - name: works
@@ -310,34 +338,34 @@ content:
         fields:
           - { name: lineUrl, label: 官方 LINE 連結, type: string, required: true }
           - { name: instagramUrl, label: Instagram 連結, type: string, required: true }
-          - { name: instagramHandle, label: Instagram 帳號名稱, type: string, required: true }
+          - { name: instagramHandle, label: Instagram 帳號名稱, type: string, required: true, options: { maxlength: 30 } }
           - { name: email, label: Email, type: string, required: true }
       - name: header
         label: 頁首
         type: object
         fields:
           - name: nav
-            label: 選單文字（頁尾選單共用）
+            label: 選單文字（頁尾選單共用，每項最多 6 字）
             type: object
             fields:
-              - { name: home, label: 首頁, type: string, required: true }
-              - { name: works, label: 專案作品, type: string, required: true }
-              - { name: services, label: 服務項目, type: string, required: true }
-              - { name: about, label: 關於荖慕, type: string, required: true }
-              - { name: contact, label: 聯絡我們, type: string, required: true }
-          - { name: cta, label: 右上角按鈕文字, type: string, required: true }
+              - { name: home, label: 首頁, type: string, required: true, options: { maxlength: 6 } }
+              - { name: works, label: 專案作品, type: string, required: true, options: { maxlength: 6 } }
+              - { name: services, label: 服務項目, type: string, required: true, options: { maxlength: 6 } }
+              - { name: about, label: 關於荖慕, type: string, required: true, options: { maxlength: 6 } }
+              - { name: contact, label: 聯絡我們, type: string, required: true, options: { maxlength: 6 } }
+          - { name: cta, label: 右上角按鈕文字, type: string, required: true, options: { maxlength: 8 } }
       - name: footer
         label: 頁尾
         type: object
         fields:
           - { name: copyright, label: 版權文字, type: string }
-          - { name: lineButton, label: LINE 按鈕文字, type: string, required: true }
+          - { name: lineButton, label: LINE 按鈕文字, type: string, required: true, options: { maxlength: 10 } }
       - name: dock
         label: 浮動聯絡鈕（右下角／手機底部）
         type: object
         fields:
-          - { name: title, label: 標題, type: string, required: true }
-          - { name: instagramLabel, label: Instagram 按鈕文字, type: string, required: true }
-          - { name: instagramHint, label: Instagram 滑過提示, type: string }
-          - { name: lineLabel, label: LINE 按鈕文字, type: string, required: true }
-          - { name: lineHint, label: LINE 滑過提示, type: string }
+          - { name: title, label: 標題, type: string, required: true, options: { maxlength: 8 } }
+          - { name: instagramLabel, label: Instagram 按鈕文字, type: string, required: true, options: { maxlength: 12 } }
+          - { name: instagramHint, label: Instagram 滑過提示, type: string, options: { maxlength: 14 } }
+          - { name: lineLabel, label: LINE 按鈕文字, type: string, required: true, options: { maxlength: 12 } }
+          - { name: lineHint, label: LINE 滑過提示, type: string, options: { maxlength: 14 } }

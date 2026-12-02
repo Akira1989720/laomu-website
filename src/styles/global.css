@@ -162,3 +162,23 @@ a.filter:not(.current):hover{color:var(--green)}
 /* ===== 後台設定的文字顏色與色底（5-2b）===== */
 laomu-text{display:inline}
 laomu-text.tx-bg{padding:.04em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ===== 長文字防爆版：後台文字變長時自動換行，不撐破版面 =====
+   原則：目前的文字長度下畫面不變；只有文字變長時才換行或縮短。 */
+body{overflow-wrap:break-word}                                       /* 很長的英文或網址也能斷行 */
+.header-inner{min-width:0}
+.main-nav{min-width:0;flex-wrap:wrap;column-gap:clamp(20px,3.15vw,45px);row-gap:0}  /* 選單太長時換到第二行 */
+.header-cta{flex:0 1 auto;text-align:center}
+.hero-kicker{white-space:normal}                                      /* 主視覺最上方小字 */
+.studio-signature,.caption-rule{min-width:0;overflow:hidden;text-overflow:ellipsis}  /* 照片下方署名：太長時以「…」收尾 */
+.process li{white-space:normal;min-width:0}                           /* 合作流程步驟 */
+.contact h2{white-space:normal}                                       /* 手機版聯絡我們標題 */
+.contact>div{min-width:0}
+.site-footer{flex-wrap:wrap}
+.copyright{white-space:normal}
+.footer-nav{flex-wrap:wrap;white-space:normal}
+.yellow-button,.dark-button{text-align:center}
+.social-details>div{min-width:0}.contact-details dd{min-width:0;overflow-wrap:anywhere}  /* 聯絡資訊（LINE、Instagram）文字太長時換行 */
+.header-inner{height:auto;min-height:83px}                            /* 頁首：選單換行時自動加高 */
+@media(max-width:900px){.header-inner{min-height:76px}}
+@media(max-width:540px){.header-inner{min-height:72px}}
