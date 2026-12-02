@@ -159,8 +159,10 @@ content:
     view:
       primary: title
       fields: [title, category, year, featured]
-      sort: year
-      order: desc
+      sort: [title, year]       # 可以點欄位標題排序的欄位
+      default:                  # 預設排序：年份由新到舊
+        sort: year
+        order: desc
     fields:
       - name: title
         label: 案名
