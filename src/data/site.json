@@ -1,0 +1,34 @@
+{
+  "seo": {
+    "siteName": "荖慕工作室有限公司",
+    "homeTitle": "荖慕，開場！｜荖慕工作室有限公司",
+    "description": "荖慕工作室有限公司，活動企劃與執行、公關活動、文化藝術策展。"
+  },
+  "contact": {
+    "lineUrl": "https://lin.ee/MsUXONO",
+    "instagramUrl": "https://www.instagram.com/laomustudio/",
+    "instagramHandle": "laomustudio",
+    "email": "laomucompany@gmail.com"
+  },
+  "header": {
+    "nav": {
+      "home": "首頁",
+      "works": "專案作品",
+      "services": "服務項目",
+      "about": "關於荖慕",
+      "contact": "聯絡我們"
+    },
+    "cta": "洽談合作"
+  },
+  "footer": {
+    "copyright": "© 荖慕工作室有限公司",
+    "lineButton": "LINE 洽談"
+  },
+  "dock": {
+    "title": "聯絡我們",
+    "instagramLabel": "Instagram",
+    "instagramHint": "追蹤荖慕的現場",
+    "lineLabel": "官方 LINE",
+    "lineHint": "聊聊下一場活動"
+  }
+}

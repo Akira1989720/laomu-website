@@ -1,6 +1,9 @@
 ---
-// 首頁「合作流程」：01–04 四個步驟。
+// 首頁「合作流程」：01–04 四個步驟。文字可在後台「首頁內容 > 合作流程」修改。
+import { home } from '../lib/site-content';
+import Txt from './Txt.astro';
+const p = home.process;
 ---
 <div class="section-band band-process"><div class="shell">
-<section class="process" aria-labelledby="process-title"><h2 id="process-title">合作流程</h2><ol><li><span class="number" aria-hidden="true">01</span>需求洽談</li><li><span class="number" aria-hidden="true">02</span>企劃提案</li><li><span class="number" aria-hidden="true">03</span>製作執行</li><li><span class="number" aria-hidden="true">04</span>成果交付</li></ol></section>
+<section class="process" aria-labelledby="process-title"><h2 id="process-title"><Txt value={p.title} /></h2><ol>{p.steps.map((step, i) => (<li><span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><Txt value={step} /></li>))}</ol></section>
 </div></div>

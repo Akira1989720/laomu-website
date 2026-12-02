@@ -1,0 +1,7 @@
+---
+// 顯示後台可編輯的文字。文字裡的換行會變成網頁上的換行。
+// 之後（5-2b、5-2c）會在這裡加上顏色、色底、字體的效果。
+interface Props { value?: { text?: string } | null }
+const lines = (Astro.props.value?.text ?? '').replace(/\r\n?/g, '\n').split('\n');
+---
+{lines.map((line, i) => (i > 0 ? <Fragment><br />{line}</Fragment> : line))}

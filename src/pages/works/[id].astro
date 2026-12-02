@@ -7,6 +7,7 @@ import Contact from '../../components/Contact.astro';
 import { asset, url } from '../../lib/paths.js';
 import { getSortedWorks, workUrl } from '../../lib/works.js';
 import { youtubeId } from '../../lib/youtube.js';
+import { site } from '../../lib/site-content';
 
 export async function getStaticPaths() {
   const works = await getSortedWorks();
@@ -23,11 +24,11 @@ const { Content } = await render(work);
 const videoId = youtubeId(d.video);
 const listUrl = url('works/');
 ---
-<BaseLayout title={`${d.title}｜荖慕工作室有限公司`} description={d.summary}>
+<BaseLayout title={`${d.title}｜${site.seo.siteName}`} description={d.summary}>
   <div class="shell">
   <article class="case-page" aria-labelledby="case-title">
     <nav class="breadcrumb" aria-label="目前位置">
-      <ol><li><a href={url('')}>首頁</a></li><li><a href={listUrl} data-back-to-list>專案作品</a></li><li aria-current="page">{d.title}</li></ol>
+      <ol><li><a href={url('')}>{site.header.nav.home}</a></li><li><a href={listUrl} data-back-to-list>{site.header.nav.works}</a></li><li aria-current="page">{d.title}</li></ol>
     </nav>
 
     <header class="case-head">

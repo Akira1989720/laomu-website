@@ -4,15 +4,17 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactDock from '../components/ContactDock.astro';
+import { site } from '../lib/site-content';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
+// 網頁標題與描述（顯示在瀏覽器分頁、Google 搜尋結果）。預設值可在後台「網站共用設定 > 搜尋與分享」修改。
 const {
-  title = '荖慕，開場！｜荖慕工作室有限公司',
-  description = '荖慕工作室有限公司，活動企劃與執行、公關活動、文化藝術策展。',
+  title = site.seo.homeTitle,
+  description = site.seo.description,
 } = Astro.props;
 ---
 <!doctype html>

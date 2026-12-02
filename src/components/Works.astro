@@ -5,6 +5,10 @@
 // 篩選標籤會跳到作品列表頁，並自動套用該分類。
 import { asset, url } from '../lib/paths.js';
 import { categories, getSortedWorks, workUrl } from '../lib/works.js';
+import { home } from '../lib/site-content';
+import Txt from './Txt.astro';
+import Eyebrow from './Eyebrow.astro';
+const t = home.works;
 
 const all = await getSortedWorks();
 const picked = all.filter((w) => w.data.featured);
@@ -14,7 +18,7 @@ const [lead, ...rest] = featured;
 <div class="section-band band-works"><div class="shell">
 <section class="works" id="works" aria-labelledby="works-title">
   <div class="section-heading">
-    <div><p class="eyebrow">PROJECT ARCHIVE<span class="slash">/</span>專案作品</p><h2 id="works-title">精選現場</h2></div>
+    <div><Eyebrow value={t.eyebrow} /><h2 id="works-title"><Txt value={t.title} /></h2></div>
     <nav class="filters" aria-label="依類型瀏覽全部專案">
       <a class="filter current" href={url('works/')}>全部</a>{categories.map((c) => (<a class="filter" href={url(`works/?type=${c.key}`)}>{c.label}</a>))}
     </nav>
@@ -32,6 +36,6 @@ const [lead, ...rest] = featured;
     </div>
   </div>
   )}
-  <div class="all-projects"><a class="text-link" href={url('works/')}>查看全部專案</a></div>
+  <div class="all-projects"><a class="text-link" href={url('works/')}>{t.viewAll}</a></div>
 </section>
 </div></div>

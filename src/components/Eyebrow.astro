@@ -1,0 +1,6 @@
+---
+// 區塊小標，例如「PROJECT ARCHIVE / 專案作品」。英文、中文都可在後台修改。
+interface Props { value: { en: string; zh: string } }
+const { en, zh } = Astro.props.value;
+---
+<p class="eyebrow">{en}<span class="slash">/</span>{zh}</p>

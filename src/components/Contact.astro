@@ -1,11 +1,17 @@
 ---
 // 首頁「聯絡我們」：LINE、Instagram、Email。之後會在這裡加上聯絡表單。
+// 文字可在後台「首頁內容 > 聯絡我們」修改；連結與帳號在「網站共用設定 > 聯絡資訊」。
+import { home, site, newTab } from '../lib/site-content';
+import Txt from './Txt.astro';
+import Eyebrow from './Eyebrow.astro';
+const c = home.contact;
+const info = site.contact;
 ---
 <div class="section-band band-contact"><div class="shell">
 <section class="contact" id="contact" aria-labelledby="contact-title">
-  <div><p class="eyebrow">NEXT UP<span class="slash">/</span>聯絡我們</p><h2 id="contact-title">下一場，一起做。</h2></div>
-  <div class="contact-actions"><a class="yellow-button" data-cue href="https://lin.ee/MsUXONO" target="_blank" rel="noopener noreferrer" aria-label="加入 LINE 洽談（另開新分頁）">加入 LINE 洽談</a>
-    <dl class="contact-details" id="line-details"><div class="social-details"><div><dt>LINE</dt><dd><a href="https://lin.ee/MsUXONO" target="_blank" rel="noopener noreferrer" aria-label="加入官方 LINE（另開新分頁）">官方帳號</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/laomustudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram laomustudio（另開新分頁）">laomustudio</a></dd></div></div><div class="email-detail"><dt>Email</dt><dd><a href="mailto:laomucompany@gmail.com">laomucompany@gmail.com</a></dd></div></dl>
+  <div><Eyebrow value={c.eyebrow} /><h2 id="contact-title"><Txt value={c.title} /></h2></div>
+  <div class="contact-actions"><a class="yellow-button" data-cue href={info.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(c.button)}>{c.button}</a>
+    <dl class="contact-details" id="line-details"><div class="social-details"><div><dt>LINE</dt><dd><a href={info.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(`LINE ${c.lineLinkText}`)}>{c.lineLinkText}</a></dd></div><div><dt>Instagram</dt><dd><a href={info.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(`Instagram ${info.instagramHandle}`)}>{info.instagramHandle}</a></dd></div></div><div class="email-detail"><dt>Email</dt><dd><a href={`mailto:${info.email}`}>{info.email}</a></dd></div></dl>
   </div>
 </section>
 </div></div>

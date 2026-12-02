@@ -1,5 +1,8 @@
 ---
-// 頁尾：Logo、版權、頁尾選單、LINE 洽談按鈕。選單連結指向首頁的區塊。
+// 頁尾：Logo、版權、頁尾選單、LINE 洽談按鈕。文字可在後台「網站共用設定」修改。
 import { img, url } from '../lib/paths.js';
+import { site, newTab } from '../lib/site-content';
+const { nav } = site.header;
+const name = site.seo.siteName;
 ---
-<footer class="shell"><div class="site-footer"><a class="brand" href={url('#home')} aria-label="荖慕工作室有限公司，回到首頁"><img src={img('logo.png')} alt="荖慕工作室有限公司" width="515" height="100" loading="lazy"></a><p class="copyright">© 荖慕工作室有限公司</p><nav class="footer-nav" aria-label="頁尾導覽"><a href={url('#home')}>首頁</a><a href={url('#services')}>服務項目</a><a href={url('works/')}>專案作品</a><a href={url('#about')}>關於荖慕</a><a href={url('#contact')}>聯絡我們</a></nav><a class="dark-button footer-line" href="https://lin.ee/MsUXONO" target="_blank" rel="noopener noreferrer" aria-label="LINE 洽談（另開新分頁）">LINE 洽談</a></div></footer>
+<footer class="shell"><div class="site-footer"><a class="brand" href={url('#home')} aria-label={`${name}，回到首頁`}><img src={img('logo.png')} alt={name} width="515" height="100" loading="lazy"></a><p class="copyright">{site.footer.copyright}</p><nav class="footer-nav" aria-label="頁尾導覽"><a href={url('#home')}>{nav.home}</a><a href={url('#services')}>{nav.services}</a><a href={url('works/')}>{nav.works}</a><a href={url('#about')}>{nav.about}</a><a href={url('#contact')}>{nav.contact}</a></nav><a class="dark-button footer-line" href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(site.footer.lineButton)}>{site.footer.lineButton}</a></div></footer>

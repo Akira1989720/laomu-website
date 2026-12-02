@@ -6,17 +6,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../../components/Contact.astro';
 import { asset, url } from '../../lib/paths.js';
 import { categories, categoryKey, getSortedWorks, workUrl } from '../../lib/works.js';
+import { site, worksPage } from '../../lib/site-content';
+import Txt from '../../components/Txt.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
 
 const works = await getSortedWorks();
 ---
-<BaseLayout title="專案作品｜荖慕工作室有限公司" description="荖慕工作室的政府標案與企業專案作品：活動企劃與執行、公關活動、文化藝術策展。">
+<BaseLayout title={`${site.header.nav.works}｜${site.seo.siteName}`} description={worksPage.description}>
   <div class="section-band band-works"><div class="shell">
   <section class="works works-page" aria-labelledby="works-page-title">
     <nav class="breadcrumb" aria-label="目前位置">
-      <ol><li><a href={url('')}>首頁</a></li><li aria-current="page">專案作品</li></ol>
+      <ol><li><a href={url('')}>{site.header.nav.home}</a></li><li aria-current="page">{site.header.nav.works}</li></ol>
     </nav>
     <div class="section-heading">
-      <div><p class="eyebrow">PROJECT ARCHIVE<span class="slash">/</span>專案作品</p><h1 id="works-page-title" class="page-title">所有專案</h1></div>
+      <div><Eyebrow value={worksPage.eyebrow} /><h1 id="works-page-title" class="page-title"><Txt value={worksPage.title} /></h1></div>
       <div class="filters" role="group" aria-label="依類型篩選">
         <button class="filter current" type="button" data-filter="all" aria-pressed="true">全部</button>
         {categories.map((c) => (
@@ -40,7 +43,7 @@ const works = await getSortedWorks();
         </li>
       ))}
     </ul>
-    <p class="works-empty" hidden>目前還沒有這個類型的專案。</p>
+    <p class="works-empty" hidden>{worksPage.emptyMessage}</p>
   </section>
   </div></div>
   <Contact />
