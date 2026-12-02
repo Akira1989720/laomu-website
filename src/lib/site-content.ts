@@ -6,10 +6,50 @@ import siteRaw from '../data/site.json';
 import homeRaw from '../data/home.json';
 import worksPageRaw from '../data/works-page.json';
 
-// 可設定樣式的文字：目前只有 text；之後會加入顏色、色底、字體等選項。
-const styled = z.object({ text: z.string() });
+// ── 文字樣式（顏色、色底）──────────────────────────────
+// 品牌色票：後台選單的代號 → 網站的顏色變數
+export const brandColors = {
+  ink: 'var(--ink)',          // 墨綠（主文字色）
+  green: 'var(--green)',      // 綠
+  teal: 'var(--teal)',        // 青綠
+  yellow: 'var(--yellow)',    // 黃
+  coral: 'var(--coral)',      // 珊瑚橘
+  sky: 'var(--sky)',          // 天藍
+  lavender: 'var(--lavender)',// 薰衣草紫
+  muted: 'var(--muted)',      // 灰
+} as const;
+
+const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+
+// 把後台選的「色票＋自訂色碼」換算成實際顏色；沒選、選預設、或色碼格式錯誤時回傳 undefined（=維持網站預設）
+function resolveColor(choice?: string | null, custom?: string | null): string | undefined {
+  if (!choice || choice === 'default' || choice === 'none') return undefined;
+  if (choice === 'custom') {
+    const hex = custom?.trim();
+    return hex && HEX.test(hex) ? hex : undefined;
+  }
+  return brandColors[choice as keyof typeof brandColors];
+}
+
+// 後台存的樣式資料（全部可省略；舊資料沒有 style 也沒關係）
+const styleInput = z
+  .object({
+    color: z.string().nullish(),
+    colorCustom: z.string().nullish(),
+    bg: z.string().nullish(),
+    bgCustom: z.string().nullish(),
+  })
+  .nullish()
+  .transform((s) => ({
+    color: resolveColor(s?.color, s?.colorCustom),
+    background: resolveColor(s?.bg, s?.bgCustom),
+  }));
+
+// 可設定樣式的文字：文字＋樣式（顏色、色底；5-2c 會再加入字體）
+const styled = z.object({ text: z.string(), style: styleInput });
 // 必填的可設定樣式文字（不可空白）
-const styledRequired = z.object({ text: z.string().trim().min(1, '這段文字不可空白') });
+const styledRequired = z.object({ text: z.string().trim().min(1, '這段文字不可空白'), style: styleInput });
+export type StyledText = z.infer<typeof styled>;
 // B 方式的標題：第一行＋強調句
 const titlePair = z.object({ line: styledRequired, emphasis: styled });
 // 區塊小標：英文＋中文

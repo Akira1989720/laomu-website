@@ -9,8 +9,59 @@ media:
   extensions: [jpg, jpeg, png]
 
 
-# 共用的欄位組合（之後 5-2b、5-2c 會在這裡加入「顏色、色底、字體」選項，所有文字一起生效）
+# 共用的欄位組合（改這裡，所有可編輯文字一起生效）
 components:
+  # 文字樣式：顏色、色底（5-2c 會再加入字體）。全部可不填，不填就是網站預設樣式。
+  textStyle:
+    type: object
+    label: 樣式（可不填）
+    fields:
+      - name: color
+        label: 文字顏色
+        type: select
+        default: default
+        options:
+          values:
+            - { value: default, label: 網站預設 }
+            - { value: ink, label: 墨綠（主文字色） }
+            - { value: green, label: 綠 }
+            - { value: teal, label: 青綠 }
+            - { value: yellow, label: 黃 }
+            - { value: coral, label: 珊瑚橘 }
+            - { value: sky, label: 天藍 }
+            - { value: lavender, label: 薰衣草紫 }
+            - { value: muted, label: 灰 }
+            - { value: custom, label: 自訂色碼（填在下一格） }
+      - name: colorCustom
+        label: 自訂文字色碼
+        type: string
+        description: 上一格選「自訂色碼」時才需要填，格式如 #E2574C。找色碼：Google 搜尋「color picker」
+        pattern:
+          regex: "^$|^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$"
+          message: 色碼格式為 # 加 6 位英數字，例如 #E2574C
+      - name: bg
+        label: 色底
+        type: select
+        default: none
+        options:
+          values:
+            - { value: none, label: 無 }
+            - { value: ink, label: 墨綠 }
+            - { value: green, label: 綠 }
+            - { value: teal, label: 青綠 }
+            - { value: yellow, label: 黃 }
+            - { value: coral, label: 珊瑚橘 }
+            - { value: sky, label: 天藍 }
+            - { value: lavender, label: 薰衣草紫 }
+            - { value: muted, label: 灰 }
+            - { value: custom, label: 自訂色碼（填在下一格） }
+      - name: bgCustom
+        label: 自訂色底色碼
+        type: string
+        description: 上一格選「自訂色碼」時才需要填，格式如 #FFF3B0
+        pattern:
+          regex: "^$|^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$"
+          message: 色碼格式為 # 加 6 位英數字，例如 #FFF3B0
   line:                       # 單行文字（必填）
     type: object
     fields:
@@ -18,18 +69,21 @@ components:
         label: false
         type: string
         required: true
+      - { name: style, component: textStyle }
   lineOptional:               # 單行文字（可留空）
     type: object
     fields:
       - name: text
         label: false
         type: string
+      - { name: style, component: textStyle }
   paragraph:                  # 多行文字（按 Enter 換行）
     type: object
     fields:
       - name: text
         label: false
         type: text
+      - { name: style, component: textStyle }
   eyebrow:                    # 區塊小標：英文＋中文
     type: object
     fields:

@@ -158,3 +158,7 @@ a.text-link:hover{color:var(--green);border-color:var(--green)}
 @media(hover:hover) and (pointer:fine){.featured:hover .card-link,.work-row:hover .card-link{color:var(--green)}}
 a.filter:not(.current):hover{color:var(--green)}
 .all-projects a.text-link{cursor:pointer}
+
+/* ===== 後台設定的文字顏色與色底（5-2b）===== */
+laomu-text{display:inline}
+laomu-text.tx-bg{padding:.04em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
