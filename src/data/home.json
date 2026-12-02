@@ -1,66 +1,158 @@
 {
   "hero": {
     "kicker": [
-      { "text": "活動企劃與執行" },
-      { "text": "公關活動" },
-      { "text": "文化藝術策展" }
+      {
+        "text": "活動企劃與執行"
+      },
+      {
+        "text": "公關活動"
+      },
+      {
+        "text": "文化藝術策展"
+      }
     ],
     "title": {
-      "line": { "text": "荖慕，" },
-      "emphasis": { "text": "開場！" }
+      "line": {
+        "text": "荖慕，"
+      },
+      "emphasis": {
+        "text": "開場！"
+      }
     },
-    "subtitle": { "text": "文化活動、節慶展演、企業專案。" },
-    "body": { "text": "從一道地方議題，到一場品牌發表會，\n我們把觀眾、空間與節目一起放進企劃。" },
+    "subtitle": {
+      "text": "文化活動、節慶展演、企業專案。"
+    },
+    "body": {
+      "text": "從一道地方議題，到一場品牌發表會，\n我們把觀眾、空間與節目一起放進企劃。"
+    },
     "primaryButton": "LINE 洽談合作",
-    "secondaryLink": "看精選案例",
-    "signature": { "text": "S. Hsu Studio" },
-    "captionLabel": { "text": "現場製作" }
+    "secondaryLink": "精選案例",
+    "signature": {
+      "text": "S. Hsu Studio"
+    },
+    "captionLabel": {
+      "text": "現場製作"
+    }
   },
   "disciplines": [
-    { "text": "企劃 PLANNING" },
-    { "text": "執行 PRODUCTION" },
-    { "text": "公關 PUBLIC RELATIONS" },
-    { "text": "策展 CURATING" }
+    {
+      "text": "企劃 PLANNING"
+    },
+    {
+      "text": "執行 PRODUCTION"
+    },
+    {
+      "text": "公關 PUBLIC RELATIONS"
+    },
+    {
+      "text": "策展 CURATING"
+    }
   ],
   "works": {
-    "eyebrow": { "en": "PROJECT ARCHIVE", "zh": "專案作品" },
-    "title": { "text": "精選現場" },
+    "eyebrow": {
+      "en": "PROJECT ARCHIVE",
+      "zh": "專案作品"
+    },
+    "title": {
+      "text": "精選現場"
+    },
     "viewAll": "查看全部專案"
   },
   "services": {
-    "eyebrow": { "en": "WHAT WE DO", "zh": "服務項目" },
-    "title": {
-      "line": { "text": "一場活動，" },
-      "emphasis": { "text": "怎麼成形？" }
+    "eyebrow": {
+      "en": "WHAT WE DO",
+      "zh": "服務項目"
     },
-    "intro": { "text": "從需求洽談到成果交付，\n我們一路跟到現場。" },
+    "title": {
+      "line": {
+        "text": "一場活動，"
+      },
+      "emphasis": {
+        "text": "怎麼成形？"
+      }
+    },
+    "intro": {
+      "text": "從需求洽談到成果交付，\n我們一路跟到現場。"
+    },
     "items": [
-      { "title": { "text": "活動企劃" }, "description": { "text": "釐清活動目的與觀眾，發展主題、節目與提案。" } },
-      { "title": { "text": "現場執行" }, "description": { "text": "整合製作時程、場地動線、設備與當日人力。" } },
-      { "title": { "text": "公關活動" }, "description": { "text": "從品牌訊息出發，規劃發表會與來賓體驗。" } },
-      { "title": { "text": "文化藝術策展" }, "description": { "text": "梳理地方故事，轉譯為展覽敘事與觀看路徑。" } }
+      {
+        "title": {
+          "text": "活動企劃"
+        },
+        "description": {
+          "text": "釐清活動目的與觀眾，發展主題、節目與提案。"
+        }
+      },
+      {
+        "title": {
+          "text": "現場執行"
+        },
+        "description": {
+          "text": "整合製作時程、場地動線、設備與當日人力。"
+        }
+      },
+      {
+        "title": {
+          "text": "公關活動"
+        },
+        "description": {
+          "text": "從品牌訊息出發，規劃發表會與來賓體驗。"
+        }
+      },
+      {
+        "title": {
+          "text": "文化藝術策展"
+        },
+        "description": {
+          "text": "梳理地方故事，轉譯為展覽敘事與觀看路徑。"
+        }
+      }
     ]
   },
   "about": {
-    "eyebrow": { "en": "BACKSTAGE", "zh": "關於荖慕" },
-    "title": {
-      "line": { "text": "好的活動，" },
-      "emphasis": { "text": "從理解地方與人開始。" }
+    "eyebrow": {
+      "en": "BACKSTAGE",
+      "zh": "關於荖慕"
     },
-    "body": { "text": "我們想知道誰會來、他們在意什麼，\n再一起決定，這場活動該怎麼發生。" }
+    "title": {
+      "line": {
+        "text": "好的活動，"
+      },
+      "emphasis": {
+        "text": "從理解地方與人開始。"
+      }
+    },
+    "body": {
+      "text": "我們想知道誰會來、他們在意什麼，\n再一起決定，這場活動該怎麼發生。"
+    }
   },
   "process": {
-    "title": { "text": "合作流程" },
+    "title": {
+      "text": "合作流程"
+    },
     "steps": [
-      { "text": "需求洽談" },
-      { "text": "企劃提案" },
-      { "text": "製作執行" },
-      { "text": "成果交付" }
+      {
+        "text": "需求洽談"
+      },
+      {
+        "text": "企劃提案"
+      },
+      {
+        "text": "製作執行"
+      },
+      {
+        "text": "成果交付"
+      }
     ]
   },
   "contact": {
-    "eyebrow": { "en": "NEXT UP", "zh": "聯絡我們" },
-    "title": { "text": "下一場，一起做。" },
+    "eyebrow": {
+      "en": "NEXT UP",
+      "zh": "聯絡我們"
+    },
+    "title": {
+      "text": "下一場，一起做。"
+    },
     "button": "加入 LINE 洽談",
     "lineLinkText": "官方帳號"
   }
