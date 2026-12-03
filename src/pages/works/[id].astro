@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../../components/Contact.astro';
 import { url } from '../../lib/paths.js';
 import { picture } from '../../lib/images';
-import { getSortedWorks, workUrl } from '../../lib/works.js';
+import { categoryKey, getSortedWorks, workUrl } from '../../lib/works.js';
 import { youtubeId } from '../../lib/youtube.js';
 import { site } from '../../lib/site-content';
 import Phrase from '../../components/Phrase.astro';
@@ -37,7 +37,7 @@ const galleryPics = await Promise.all(d.gallery.map((g) => picture(g.image, '(ma
     </nav>
 
     <header class="case-head">
-      <p class="project-type">{d.category}｜{d.year}</p>
+      <p class="project-type" data-category={categoryKey(d.category)}><span class="cat">{d.category}</span><span class="sep">｜</span><span class="year">{d.year}</span></p>
       <h1 id="case-title" class="case-title"><Phrase text={d.title} /></h1>
       <p class="case-summary">{d.summary}</p>
     </header>

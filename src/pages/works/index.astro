@@ -27,7 +27,7 @@ const covers = await Promise.all(works.map((w) => picture(w.data.cover, '(max-wi
       <div class="filters" role="group" aria-label="依類型篩選">
         <button class="filter current" type="button" data-filter="all" aria-pressed="true">全部</button>
         {categories.map((c) => (
-          <button class="filter" type="button" data-filter={c.key} aria-pressed="false">{c.label}</button>
+          <button class="filter" type="button" data-filter={c.key} data-category={c.key} aria-pressed="false">{c.label}</button>
         ))}
       </div>
     </div>
@@ -38,7 +38,7 @@ const covers = await Promise.all(works.map((w) => picture(w.data.cover, '(max-wi
           <a class="work-card-link" href={workUrl(work)}>
             <div class="project-media"><img src={covers[i].src} srcset={covers[i].srcset} sizes={covers[i].sizes} alt={work.data.coverAlt} width={covers[i].width} height={covers[i].height} loading="lazy" decoding="async"></div>
             <div class="project-copy">
-              <p class="project-type">{work.data.category}｜{work.data.year}</p>
+              <p class="project-type" data-category={categoryKey(work.data.category)}><span class="cat">{work.data.category}</span><span class="sep">｜</span><span class="year">{work.data.year}</span></p>
               <h2><Phrase text={work.data.title} /></h2>
               {work.data.scope.length > 0 && <p class="project-scope">負責範圍｜{work.data.scope.join('、')}</p>}
               <p class="work-card-summary">{work.data.summary}</p>
