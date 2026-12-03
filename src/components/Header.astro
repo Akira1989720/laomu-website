@@ -2,12 +2,14 @@
 // 頁首：Logo、主選單、「洽談合作」按鈕。手機版的「選單」按鈕也在這裡。
 // 「專案作品」進入作品列表頁；其他選單連到首頁的對應區塊（在其他頁面點選也會跳回首頁）。
 // 選單文字可在後台「網站共用設定」修改。
+// 白底和下方的線滿版（2026-12-04）；內層 .shell 讓 Logo、選單、按鈕對齊 1440px 內容框。
 import { img, url } from '../lib/paths.js';
 import { site } from '../lib/site-content';
 const { nav, cta } = site.header;
 const name = site.seo.siteName;
 ---
-<header class="site-header shell">
+<header class="site-header">
+  <div class="shell">
   <div class="header-inner">
     <a class="brand" href={url('#home')} aria-label={`${name}，回到首頁`}><img src={img('logo.png')} alt={name} width="515" height="100"></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">選單</button>
@@ -15,5 +17,6 @@ const name = site.seo.siteName;
       <a href={url('#home')}>{nav.home}</a><a href={url('works/')}>{nav.works}</a><a href={url('#services')}>{nav.services}</a><a href={url('#about')}>{nav.about}</a><a href={url('#contact')}>{nav.contact}</a>
     </nav>
     <a class="dark-button header-cta" href="#contact">{cta}</a>
+  </div>
   </div>
 </header>
