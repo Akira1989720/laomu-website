@@ -5,8 +5,9 @@ import { z } from 'astro/zod';
 import siteRaw from '../data/site.json';
 import homeRaw from '../data/home.json';
 import worksPageRaw from '../data/works-page.json';
+import { FONT_OPTIONS, collectFontCodes, fontCss } from './fonts.mjs';
 
-// ── 文字樣式（顏色、色底）──────────────────────────────
+// ── 文字樣式（顏色、色底、字體）──────────────────────────────
 // 品牌色票：後台選單的代號 → 網站的顏色變數
 export const brandColors = {
   ink: 'var(--ink)',          // 墨綠（主文字色）
@@ -38,14 +39,17 @@ const styleInput = z
     colorCustom: z.string().nullish(),
     bg: z.string().nullish(),
     bgCustom: z.string().nullish(),
+    font: z.string().nullish(),
   })
   .nullish()
   .transform((s) => ({
     color: resolveColor(s?.color, s?.colorCustom),
     background: resolveColor(s?.bg, s?.bgCustom),
+    // 字體：只接受清單裡的代號（S1～K3）；其他值或「網站預設」都視為不改字體
+    font: s?.font && s.font in FONT_OPTIONS ? fontCss(s.font) : undefined,
   }));
 
-// 可設定樣式的文字：文字＋樣式（顏色、色底；5-2c 會再加入字體）
+// 可設定樣式的文字：文字＋樣式（顏色、色底、字體）
 const styled = z.object({ text: z.string(), style: styleInput });
 // 必填的可設定樣式文字（不可空白）
 const styledRequired = z.object({ text: z.string().trim().min(1, '這段文字不可空白'), style: styleInput });
@@ -110,6 +114,9 @@ function load<T extends z.ZodTypeAny>(name: string, schema: T, raw: unknown): z.
 export const site = load('網站共用設定（src/data/site.json）', siteSchema, siteRaw);
 export const home = load('首頁內容（src/data/home.json）', homeSchema, homeRaw);
 export const worksPage = load('作品列表頁（src/data/works-page.json）', worksPageSchema, worksPageRaw);
+
+// 後台有選用的字體代號（有選用時，頁面才會載入字體檔）
+export const usedFontCodes = collectFontCodes(homeRaw, worksPageRaw, siteRaw);
 
 // 「（另開新分頁）」提示，給螢幕報讀使用
 export const newTab = (label: string) => `${label}（另開新分頁）`;

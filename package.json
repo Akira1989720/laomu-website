@@ -9,6 +9,14 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/cactus-classical-serif": "^5.3.1",
+    "@fontsource/chiron-goround-tc": "^5.3.1",
+    "@fontsource/chiron-hei-hk": "^5.3.2",
+    "@fontsource/huninn": "^5.3.1",
+    "@fontsource/iansui": "^5.3.1",
+    "@fontsource/lxgw-wenkai-tc": "^5.3.1",
+    "@fontsource/noto-sans-tc": "^5.3.1",
+    "@fontsource/noto-serif-tc": "^5.3.1",
     "astro": "^7.4.13"
   }
 }

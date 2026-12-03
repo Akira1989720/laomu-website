@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import laomuFonts from './src/lib/fonts-integration.mjs';
 
 // 網站目前預計放在 GitHub Pages 的測試網址：
 // https://akira1989720.github.io/laomu-website/
@@ -7,4 +8,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://akira1989720.github.io',
   base: '/laomu-website',
+  // 後台選用的字體：網站產生時只放入有用到的字體檔
+  integrations: [laomuFonts()],
 });

@@ -1,16 +1,17 @@
 ---
 // 顯示後台可編輯的文字。
 // - 文字裡的換行會變成網頁上的換行。
-// - 後台有設定顏色或色底時，用 <laomu-text> 包起來套用樣式（用專屬標籤，避免被現有排版規則影響）。
+// - 後台有設定顏色、色底或字體時，用 <laomu-text> 包起來套用樣式（用專屬標籤，避免被現有排版規則影響）。
 //   沒設定樣式時不加任何標籤，畫面和原本完全相同。
 interface Props {
-  value?: { text?: string; style?: { color?: string; background?: string } } | null;
+  value?: { text?: string; style?: { color?: string; background?: string; font?: string } } | null;
 }
 const { value } = Astro.props;
 const lines = (value?.text ?? '').replace(/\r\n?/g, '\n').split('\n');
 const color = value?.style?.color;
 const background = value?.style?.background;
-const css = [color && `color:${color}`, background && `background-color:${background}`].filter(Boolean).join(';');
+const font = value?.style?.font; // 例如 font-family:'Noto Serif TC',serif;font-weight:300
+const css = [color && `color:${color}`, background && `background-color:${background}`, font].filter(Boolean).join(';');
 ---
 {css
   ? <laomu-text class:list={['tx', { 'tx-bg': background }]} style={css}>{lines.map((line, i) => (i > 0 ? <Fragment><br />{line}</Fragment> : line))}</laomu-text>

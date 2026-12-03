@@ -11,7 +11,7 @@ media:
 
 # 共用的欄位組合（改這裡，所有可編輯文字一起生效）
 components:
-  # 文字樣式：顏色、色底（5-2c 會再加入字體）。全部可不填，不填就是網站預設樣式。
+  # 文字樣式：顏色、色底、字體。全部可不填，不填就是網站預設樣式。
   textStyle:
     type: object
     label: 樣式（可不填）
@@ -62,6 +62,26 @@ components:
         pattern:
           regex: "^$|^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$"
           message: 色碼格式為 # 加 6 位英數字，例如 #FFF3B0
+      - name: font
+        label: 字體
+        type: select
+        default: default
+        description: 各字體的樣子請看 https://github.com/Akira1989720/laomu-website/blob/main/docs/font-preview.png 。同一頁建議不超過 2～3 款字體，用越多款，訪客要下載的越多
+        options:
+          values:
+            - { value: default, label: 網站預設 }
+            - { value: S1, label: S1 思源宋體・細 }
+            - { value: S2, label: S2 思源宋體・標準 }
+            - { value: S3, label: S3 思源宋體・特粗 }
+            - { value: S4, label: S4 仙人掌明體 }
+            - { value: H1, label: H1 思源黑體・細 }
+            - { value: H2, label: H2 思源黑體・粗 }
+            - { value: H3, label: H3 思源黑體・特粗 }
+            - { value: H4, label: H4 昭源黑體 }
+            - { value: H5, label: H5 昭源圓體 }
+            - { value: K1, label: K1 霞鶩文楷 }
+            - { value: K2, label: K2 芫荽 }
+            - { value: K3, label: K3 jf 粉圓 }
   line:                       # 單行文字（必填）
     type: object
     fields:
