@@ -45,11 +45,14 @@ const accents = ['var(--coral)', 'var(--sky)', 'var(--lavender)', 'var(--yellow)
     <p class="hc-hint" aria-hidden="true">往下捲動，走進現場<i></i></p>
   </div>
 </section>
+<!-- 四大能力：深墨色滿版背景帶（區塊背景色收斂 方案 B，2026-12-03 Akira 定案）。照片穿過去之後直接接這條深色帶 -->
+<div class="section-band band-disciplines">
 <div class="shell">
 <div class="disciplines" aria-label={home.disciplines.map((d) => d.text.split(' ')[0]).join('、')}>
   {home.disciplines.map((d, i) => (
     <span style={`--accent:${accents[i]}`}><i class="swatch" aria-hidden="true"></i><Txt value={d} /></span>
   ))}
+</div>
 </div>
 </div>
 

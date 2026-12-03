@@ -187,7 +187,7 @@ content:
               - { name: alt, label: 照片說明, type: string, description: 用一句話描述照片內容（給視障者的螢幕報讀與 Google 搜尋） }
       - name: disciplines
         label: 四大能力（主視覺下方的色塊條）
-        description: 固定 4 項，色塊顏色依序為珊瑚橘、天藍、薰衣草紫、黃
+        description: 固定 4 項，色塊顏色依序為珊瑚橘、天藍、薰衣草紫、黃。這一條是深色底，文字顏色請用「網站預設」，或黃、天藍、薰衣草紫；墨綠、綠、青綠、灰會看不清楚。
         component: line
         list: { min: 4, max: 4 }
       - name: works
