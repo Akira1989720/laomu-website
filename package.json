@@ -17,6 +17,9 @@
     "@fontsource/lxgw-wenkai-tc": "^5.3.1",
     "@fontsource/noto-sans-tc": "^5.3.1",
     "@fontsource/noto-serif-tc": "^5.3.1",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "fontverter": "^2.1.0",
+    "harfbuzzjs": "^1.6.4",
+    "subset-font": "^2.10.0"
   }
 }

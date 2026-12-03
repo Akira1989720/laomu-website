@@ -4,7 +4,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactDock from '../components/ContactDock.astro';
-import { site, usedFontCodes } from '../lib/site-content';
+import { site } from '../lib/site-content';
 import { url } from '../lib/paths.js';
 
 interface Props {
@@ -26,7 +26,8 @@ const {
   <meta name="description" content={description}>
   <meta name="theme-color" content="#ffffff">
   <title>{title}</title>
-  {usedFontCodes.length > 0 && <link rel="stylesheet" href={url('fonts/fonts.css')}>}
+  {/* 網站預設字型＋後台選用的字體，每一頁都載入（由 src/lib/fonts-integration.mjs 產生） */}
+  <link rel="stylesheet" href={url('fonts/fonts.css')}>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容</a>
