@@ -10,7 +10,7 @@ const info = site.contact;
 <div class="section-band band-contact"><div class="shell">
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div><Eyebrow value={c.eyebrow} /><h2 id="contact-title"><Txt value={c.title} /></h2></div>
-  <div class="contact-actions"><a class="yellow-button" data-cue href={info.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(c.button)}>{c.button}</a>
+  <div class="contact-actions"><a class="yellow-button" href={info.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(c.button)}>{c.button}</a>
     <dl class="contact-details" id="line-details"><div class="social-details"><div><dt>LINE</dt><dd><a href={info.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(`LINE ${c.lineLinkText}`)}>{c.lineLinkText}</a></dd></div><div><dt>Instagram</dt><dd><a href={info.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(`Instagram ${info.instagramHandle}`)}>{info.instagramHandle}</a></dd></div></div><div class="email-detail"><dt>Email</dt><dd><a href={`mailto:${info.email}`}>{info.email}</a></dd></div></dl>
   </div>
 </section>

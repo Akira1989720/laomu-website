@@ -1,4 +1,9 @@
-// 全站互動：手機選單開關、案例淡入動畫、黃色按鈕的光澤提示。
+// 全站互動：手機選單開關、進場動畫（項目 7 方案 C）。
+// - 進場：照片卡片（data-reveal）＋各區塊的小標（.eyebrow）與大標（h2）淡入；500ms、往上 14px、同一組依序間隔 70ms（最多 4 個）。
+//   已經在會淡入的卡片裡面的標題（例如作品列表卡片的案名）不另外淡入，跟著卡片一起出現（2026-12-04 Akira 選 A）。
+// - 標題細線：.section-heading 底下的細線從左畫到右（700ms）。
+// - 提早觸發：元素離畫面底部還有 10% 時就開始，捲動時不會先看到空白。
+// - 第一個畫面已經看得到的內容不做進場；偏好「減少動態效果」或沒有 IntersectionObserver 時全部直接顯示。
 (() => {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
@@ -14,39 +19,43 @@
   matchMedia('(min-width:901px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-  const projects = [...document.querySelectorAll('[data-reveal]')];
-  const buttons = [...document.querySelectorAll('[data-cue]')];
-  let revealObserver, cueObserver;
+  const STAGGER = 70;
+  // 標題文字：各區塊的小標與大標（主視覺除外）；已在淡入卡片裡的不重複加
+  document.querySelectorAll('main section:not(.hero-c) .eyebrow, main section:not(.hero-c) h2')
+    .forEach(el => { if (!el.closest('[data-reveal]')) el.setAttribute('data-reveal', ''); });
+  const items = [...document.querySelectorAll('[data-reveal]')];
+  const lines = [...document.querySelectorAll('.section-heading')];
+  let observer;
+  function delayOf(el) {
+    // 同一組（同一個父元素）裡依序出現，最多錯開 4 個
+    const group = [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal'));
+    return Math.min(group.indexOf(el), 3) * STAGGER;
+  }
   function setupMotion() {
-    revealObserver?.disconnect();
-    cueObserver?.disconnect();
+    observer?.disconnect();
     if (motionPreference.matches || !('IntersectionObserver' in window)) {
-      projects.forEach(item => item.classList.remove('reveal-ready', 'is-visible'));
-      buttons.forEach(button => button.classList.remove('is-cued'));
+      items.forEach(el => el.classList.remove('reveal-ready', 'is-visible'));
+      lines.forEach(el => el.classList.remove('draw-ready', 'is-drawn'));
       return;
     }
-    revealObserver = new IntersectionObserver(entries => {
+    observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
+        entry.target.classList.add(entry.target.classList.contains('draw-ready') ? 'is-drawn' : 'is-visible');
+        observer.unobserve(entry.target);
       });
-    }, {threshold: 0.08, rootMargin: '0px 0px -24px 0px'});
-    projects.forEach((item, index) => {
-      // Keep above-the-fold content visible; enhance only upcoming content.
-      if (item.getBoundingClientRect().top < innerHeight) return;
-      item.style.setProperty('--reveal-delay', `${index % 4 * 80}ms`);
-      item.classList.add('reveal-ready');
-      revealObserver.observe(item);
+    }, {threshold: 0, rootMargin: '0px 0px 10% 0px'});
+    items.forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.style.setProperty('--reveal-delay', `${delayOf(el)}ms`);
+      el.classList.add('reveal-ready');
+      observer.observe(el);
     });
-    cueObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-cued');
-        cueObserver.unobserve(entry.target);
-      });
-    }, {threshold: 0.7});
-    buttons.forEach(button => cueObserver.observe(button));
+    lines.forEach(el => {
+      if (el.getBoundingClientRect().bottom < innerHeight) return;
+      el.classList.add('draw-ready');
+      observer.observe(el);
+    });
   }
   setupMotion();
   motionPreference.addEventListener('change', setupMotion);

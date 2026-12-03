@@ -44,7 +44,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 )}
 
 <script>
-  // 數字跳動：區塊捲進畫面時，數字從 0 跳到目標值（約 1.4 秒），
+  // 數字跳動：區塊捲進畫面時，數字從 0 跳到目標值（約 1.6 秒，2026-12-04 Akira 指定），
   // 顏色同時由冷色（天藍）漸變為暖色（珊瑚橘），接近結尾時才明顯轉暖（2026-12-03 Akira 指定）。
   // 網頁原始內容就是最終數字，所以搜尋引擎、關閉 JavaScript 或偏好「減少動態效果」的訪客都直接看到正確數字。
   const nums = [...document.querySelectorAll<HTMLElement>('[data-count-to]')];
@@ -57,7 +57,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
       const box = el.closest<HTMLElement>('.record-number');
       const target = Number(el.dataset.countTo) || 0;
       const start = performance.now();
-      const dur = 1400;
+      const dur = 1600;
       const tick = (now: number) => {
         const p = Math.min(1, (now - start) / dur);
         const eased = 1 - Math.pow(1 - p, 3); // 先快後慢

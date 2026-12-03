@@ -32,13 +32,13 @@ const accents = ['var(--coral)', 'var(--sky)', 'var(--lavender)', 'var(--yellow)
       <h1 id="hero-title" class="hc-title" style={`--hero-photo:url(${titlePhoto})`}>{titleLines.map((line) => <span class="hc-line" set:html={line} />)}</h1>
       <div class="hc-low">
         <div><p class="hero-subtitle"><Txt value={h.subtitle} /></p><p class="hero-body"><Txt value={h.body} /></p></div>
-        <div class="hero-actions"><a class="yellow-button" data-cue href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(h.primaryButton)}>{h.primaryButton}</a><a class="text-link" href="#works">{h.secondaryLink}</a></div>
+        <div class="hero-actions"><a class="yellow-button" href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(h.primaryButton)}>{h.primaryButton}</a><a class="text-link" href="#works">{h.secondaryLink}</a></div>
       </div>
     </div>
     <div class="hc-end" aria-hidden="true" inert>
       <div>
         <p class="hero-subtitle"><Txt value={h.subtitle} /></p><p class="hero-body"><Txt value={h.body} /></p>
-        <div class="hero-actions"><a class="yellow-button" data-cue href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(h.primaryButton)}>{h.primaryButton}</a><a class="text-link" href="#works">{h.secondaryLink}</a></div>
+        <div class="hero-actions"><a class="yellow-button" href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(h.primaryButton)}>{h.primaryButton}</a><a class="text-link" href="#works">{h.secondaryLink}</a></div>
       </div>
       <p class="hc-sign"><span class="studio-signature" lang="en"><Txt value={h.signature} /></span><span class="hc-caption"><Txt value={h.captionLabel} /></span></p>
     </div>
