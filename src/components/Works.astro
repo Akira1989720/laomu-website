@@ -8,6 +8,7 @@ import { picture } from '../lib/images';
 import { categories, getSortedWorks, workUrl } from '../lib/works.js';
 import { home } from '../lib/site-content';
 import Txt from './Txt.astro';
+import Phrase from './Phrase.astro';
 import Eyebrow from './Eyebrow.astro';
 const t = home.works;
 
@@ -31,11 +32,11 @@ const restPics = await Promise.all(rest.map((w) => picture(w.data.cover, '(max-w
   <div class="works-grid">
     <article class="featured" data-reveal>
       <div class="project-media"><img class="featured-photo" src={leadPic!.src} srcset={leadPic!.srcset} sizes={leadPic!.sizes} alt={lead.data.coverAlt} width={leadPic!.width} height={leadPic!.height} loading="lazy" decoding="async"></div>
-      <div class="project-copy"><p class="project-type">{lead.data.category}｜{lead.data.year}</p><h3><a class="card-link" href={workUrl(lead)}>{lead.data.title}</a></h3>{lead.data.scope.length > 0 && <p class="project-scope">負責範圍｜{lead.data.scope.join('、')}</p>}</div>
+      <div class="project-copy"><p class="project-type">{lead.data.category}｜{lead.data.year}</p><h3><a class="card-link" href={workUrl(lead)}><Phrase text={lead.data.title} /></a></h3>{lead.data.scope.length > 0 && <p class="project-scope">負責範圍｜{lead.data.scope.join('、')}</p>}</div>
     </article>
     <div class="work-list">
       {rest.map((w, i) => (
-        <article class="work-row" data-reveal><div class="project-media"><img src={restPics[i].src} srcset={restPics[i].srcset} sizes={restPics[i].sizes} alt={w.data.coverAlt} width={restPics[i].width} height={restPics[i].height} loading="lazy" decoding="async"></div><div class="project-copy"><p class="project-type">{w.data.category}｜{w.data.year}</p><h3><a class="card-link" href={workUrl(w)}>{w.data.title}</a></h3>{w.data.scope.length > 0 && <p class="project-scope">負責範圍｜{w.data.scope.join('、')}</p>}</div></article>
+        <article class="work-row" data-reveal><div class="project-media"><img src={restPics[i].src} srcset={restPics[i].srcset} sizes={restPics[i].sizes} alt={w.data.coverAlt} width={restPics[i].width} height={restPics[i].height} loading="lazy" decoding="async"></div><div class="project-copy"><p class="project-type">{w.data.category}｜{w.data.year}</p><h3><a class="card-link" href={workUrl(w)}><Phrase text={w.data.title} /></a></h3>{w.data.scope.length > 0 && <p class="project-scope">負責範圍｜{w.data.scope.join('、')}</p>}</div></article>
       ))}
     </div>
   </div>

@@ -1,0 +1,8 @@
+---
+// 案名：在詞組之間插入 <wbr>（這裡可以換行，畫面上看不到，也不影響朗讀和複製）。
+// 只用在畫面上顯示的案名；<title>、麵包屑、alt 等處維持純文字。斷詞規則見 src/lib/phrase.js。
+import { phrase } from '../lib/phrase.js';
+const { text } = Astro.props;
+const parts = phrase(text ?? '');
+---
+{parts.map((p, i) => <>{i > 0 && <wbr />}{p}</>)}

@@ -10,6 +10,7 @@ import { categories, categoryKey, getSortedWorks, workUrl } from '../../lib/work
 import { site, worksPage } from '../../lib/site-content';
 import Txt from '../../components/Txt.astro';
 import Eyebrow from '../../components/Eyebrow.astro';
+import Phrase from '../../components/Phrase.astro';
 
 const works = await getSortedWorks();
 // 卡片封面自動壓縮
@@ -38,7 +39,7 @@ const covers = await Promise.all(works.map((w) => picture(w.data.cover, '(max-wi
             <div class="project-media"><img src={covers[i].src} srcset={covers[i].srcset} sizes={covers[i].sizes} alt={work.data.coverAlt} width={covers[i].width} height={covers[i].height} loading="lazy" decoding="async"></div>
             <div class="project-copy">
               <p class="project-type">{work.data.category}｜{work.data.year}</p>
-              <h2>{work.data.title}</h2>
+              <h2><Phrase text={work.data.title} /></h2>
               {work.data.scope.length > 0 && <p class="project-scope">負責範圍｜{work.data.scope.join('、')}</p>}
               <p class="work-card-summary">{work.data.summary}</p>
             </div>

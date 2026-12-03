@@ -151,6 +151,13 @@ a.text-link:hover{color:var(--green);border-color:var(--green)}
 
 /* ===== 首頁精選現場：整張卡片可點擊、篩選標籤與「查看全部專案」改為連結 ===== */
 .featured,.work-row{position:relative}
+/* 項目 3：案名只在 <wbr> 與空白處換行，並平均分配行長 */
+.project-copy h3,.work-card h2,.case-title,.case-nav-title{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+/* 項目 3：首頁小卡片案名縮小一級（大卡片不變）。順序依寬度由大到小，不可調換 */
+.work-row .project-copy h3{font-size:28px}
+@media(max-width:1100px){.work-row .project-copy h3{font-size:24px}}
+@media(max-width:900px){.work-row .project-copy h3{font-size:26px}}
+@media(max-width:540px){.work-row .project-copy h3{font-size:22px}}
 .card-link::after{content:"";position:absolute;inset:0;z-index:1}
 .card-link:focus-visible{outline:none}
 .card-link:focus-visible::after{outline:3px solid var(--green);outline-offset:6px}

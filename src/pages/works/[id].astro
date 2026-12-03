@@ -9,6 +9,7 @@ import { picture } from '../../lib/images';
 import { getSortedWorks, workUrl } from '../../lib/works.js';
 import { youtubeId } from '../../lib/youtube.js';
 import { site } from '../../lib/site-content';
+import Phrase from '../../components/Phrase.astro';
 
 export async function getStaticPaths() {
   const works = await getSortedWorks();
@@ -37,7 +38,7 @@ const galleryPics = await Promise.all(d.gallery.map((g) => picture(g.image, '(ma
 
     <header class="case-head">
       <p class="project-type">{d.category}｜{d.year}</p>
-      <h1 id="case-title" class="case-title">{d.title}</h1>
+      <h1 id="case-title" class="case-title"><Phrase text={d.title} /></h1>
       <p class="case-summary">{d.summary}</p>
     </header>
 
@@ -87,11 +88,11 @@ const galleryPics = await Promise.all(d.gallery.map((g) => picture(g.image, '(ma
 
     <nav class="case-nav" aria-label="其他案例">
       <div class="case-nav-prev">
-        {prev && <a href={workUrl(prev)}><span class="case-nav-label">← 上一個案例</span><span class="case-nav-title">{prev.data.title}</span></a>}
+        {prev && <a href={workUrl(prev)}><span class="case-nav-label">← 上一個案例</span><span class="case-nav-title"><Phrase text={prev.data.title} /></span></a>}
       </div>
       <a class="text-link case-nav-back" href={listUrl} data-back-to-list>回到作品列表</a>
       <div class="case-nav-next">
-        {next && <a href={workUrl(next)}><span class="case-nav-label">下一個案例 →</span><span class="case-nav-title">{next.data.title}</span></a>}
+        {next && <a href={workUrl(next)}><span class="case-nav-label">下一個案例 →</span><span class="case-nav-title"><Phrase text={next.data.title} /></span></a>}
       </div>
     </nav>
   </article>

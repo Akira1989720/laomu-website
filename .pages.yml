@@ -325,6 +325,8 @@ content:
         label: 案名
         type: string
         required: true
+        description: 建議 16 字以內，首頁小卡片才不會超過 2 行（英文和數字約兩個算一字）。完整的標案名稱可以寫在內文。
+        options: { maxlength: 30 }
       - name: category
         label: 類型
         type: select
