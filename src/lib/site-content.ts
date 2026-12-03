@@ -92,6 +92,33 @@ const homeSchema = z.object({
   }),
   disciplines: z.array(styledRequired).length(4, '四大能力需要剛好 4 項'),
   works: z.object({ eyebrow, title: styledRequired, viewAll: plain }),
+  // 合作實績：實績數字＋合作單位 Logo 牆，各有顯示開關
+  trackRecord: z.object({
+    eyebrow,
+    showStats: z.boolean().nullish().transform((v) => v ?? true),
+    stats: z
+      .array(
+        z.object({
+          value: z.coerce.number().int('實績數字需為整數').nonnegative('實績數字不可為負數'),
+          suffix: z.string().nullish().transform((v) => v?.trim() ?? ''),
+          label: styledRequired,
+        }),
+      )
+      .nullish()
+      .transform((v) => v ?? []),
+    showLogos: z.boolean().nullish().transform((v) => v ?? true),
+    logos: z
+      .array(
+        z.object({
+          image: z.string().trim().startsWith('/images/', 'Logo 路徑需為 /images/檔名'),
+          name: z.string().trim().min(1, '請填寫合作單位名稱'),
+          url: z.string().trim().nullish().transform((v) => (v && /^https?:\/\//.test(v) ? v : undefined)),
+          size: z.enum(['large', 'medium', 'small']).nullish().transform((v) => v ?? 'medium'), // 大／中／小
+        }),
+      )
+      .nullish()
+      .transform((v) => v ?? []),
+  }),
   services: z.object({
     eyebrow,
     title: titlePair,

@@ -189,6 +189,49 @@ content:
           - { name: eyebrow, label: 區塊小標, component: eyebrow }
           - { name: title, label: 標題, component: line }
           - { name: viewAll, label: 「查看全部」連結文字, type: string, required: true, options: { maxlength: 10 } }
+      - name: trackRecord
+        label: 合作實績（實績數字＋Logo 牆）
+        description: 位在精選現場與服務項目之間。兩個開關都關閉時，整個區塊不顯示
+        type: object
+        fields:
+          - { name: eyebrow, label: 區塊小標, component: eyebrow }
+          - { name: showStats, label: 顯示實績數字, type: boolean, default: true }
+          - name: stats
+            label: 實績數字（最多 4 項；前台數字會從 0 跳到目標值）
+            type: object
+            list:
+              max: 4
+              collapsible: { collapsed: true, summary: "數字 {index}" }
+            fields:
+              - { name: value, label: 數字, type: number, required: true, description: 只填數字，例如 35 }
+              - { name: suffix, label: 數字後的小字, type: string, options: { maxlength: 3 }, description: 可留空，例如「+」「場」「位」 }
+              - { name: label, label: 說明, component: lineShort, description: 最多 12 字，例如「累積活動場次」 }
+          - { name: showLogos, label: 顯示 Logo 牆, type: boolean, default: true }
+          - name: logos
+            label: 合作單位 Logo（數量不限；6 個以上時以雙排跑馬燈呈現，統一灰階、滑鼠移上去顯示原色並暫停）
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: image, label: Logo 圖檔, type: image, required: true, description: 建議使用去背 PNG（透明背景），寬 400px 以上 }
+              - { name: name, label: 單位名稱, type: string, required: true, description: 不會顯示在畫面上，但會提供給螢幕報讀與 Google 搜尋 }
+              - name: size
+                label: 顯示大小
+                type: select
+                default: medium
+                description: 重要的合作單位可設為「大」，讓 Logo 牆呈現大小錯落的文字雲效果
+                options:
+                  values:
+                    - { value: large, label: 大 }
+                    - { value: medium, label: 中 }
+                    - { value: small, label: 小 }
+              - name: url
+                label: 單位網站（可留空）
+                type: string
+                description: 填寫後點 Logo 會另開該單位網站，例如 https://www.example.gov.tw
+                pattern:
+                  regex: "^$|^https?://"
+                  message: 網址需以 http:// 或 https:// 開頭
       - name: services
         label: 服務項目
         type: object

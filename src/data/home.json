@@ -62,6 +62,80 @@
     },
     "viewAll": "查看全部專案"
   },
+  "trackRecord": {
+    "eyebrow": {
+      "en": "TRACK RECORD",
+      "zh": "合作實績"
+    },
+    "showStats": true,
+    "stats": [
+      {
+        "value": 35,
+        "suffix": "",
+        "label": {
+          "text": "累積活動場次"
+        }
+      },
+      {
+        "value": 12,
+        "suffix": "",
+        "label": {
+          "text": "合作單位數"
+        }
+      }
+    ],
+    "showLogos": true,
+    "logos": [
+      {
+        "image": "/images/logos/sample-logo-01.png",
+        "name": "【範例】合作單位 01",
+        "url": "",
+        "size": "large"
+      },
+      {
+        "image": "/images/logos/sample-logo-02.png",
+        "name": "【範例】合作單位 02",
+        "url": "",
+        "size": "medium"
+      },
+      {
+        "image": "/images/logos/sample-logo-03.png",
+        "name": "【範例】合作單位 03",
+        "url": "",
+        "size": "small"
+      },
+      {
+        "image": "/images/logos/sample-logo-04.png",
+        "name": "【範例】合作單位 04",
+        "url": "",
+        "size": "medium"
+      },
+      {
+        "image": "/images/logos/sample-logo-05.png",
+        "name": "【範例】合作單位 05",
+        "url": "",
+        "size": "large"
+      },
+      {
+        "image": "/images/logos/sample-logo-06.png",
+        "name": "【範例】合作單位 06",
+        "url": "",
+        "size": "small"
+      },
+      {
+        "image": "/images/logos/sample-logo-07.png",
+        "name": "【範例】合作單位 07",
+        "url": "",
+        "size": "medium"
+      },
+      {
+        "image": "/images/logos/sample-logo-08.png",
+        "name": "【範例】合作單位 08",
+        "url": "",
+        "size": "medium"
+      }
+    ]
+  },
   "services": {
     "eyebrow": {
       "en": "WHAT WE DO",

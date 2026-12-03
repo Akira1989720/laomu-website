@@ -1,0 +1,159 @@
+---
+// 首頁「合作實績」：實績數字（從 0 跳到目標值）＋合作單位 Logo 牆。
+// 位置：精選現場與服務項目之間（2026-12-03 Akira 確認）。
+// 後台「首頁內容 > 合作實績」可分別開關「實績數字」與「Logo 牆」；兩者都關閉時，整個區塊不顯示。
+import { home } from '../lib/site-content';
+import { picture } from '../lib/images';
+import Txt from './Txt.astro';
+import Eyebrow from './Eyebrow.astro';
+
+const t = home.trackRecord;
+const stats = t.showStats ? t.stats : [];
+const logos = t.showLogos
+  ? await Promise.all(t.logos.map(async (l) => ({ ...l, pic: await picture(l.image, l.size === 'large' ? '240px' : '190px') })))
+  : [];
+const visible = stats.length > 0 || logos.length > 0;
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+{visible && (
+<div class="section-band band-record"><div class="shell">
+<section class="record" aria-label={t.eyebrow.zh}>
+  <Eyebrow value={t.eyebrow} />
+  {stats.length > 0 && (
+    <ul class="record-stats" role="list">
+      {stats.map((s) => (
+        <li class="record-stat" aria-label={`${s.label.text} ${fmt(s.value)}${s.suffix}`}>
+          <span class="record-number" data-long={(fmt(s.value) + s.suffix).length > 4 ? "" : undefined} aria-hidden="true"><span data-count-to={s.value}>{fmt(s.value)}</span>{s.suffix && <small>{s.suffix}</small>}</span>
+          <span class="record-label" aria-hidden="true"><Txt value={s.label} /></span>
+        </li>
+      ))}
+    </ul>
+  )}
+  {logos.length > 0 && (
+    <div class="record-logos" data-logo-wall>
+      <ul class="logo-cloud" role="list" aria-label="合作單位">
+        {logos.map((l) => {
+          const img = <img src={l.pic.src} srcset={l.pic.srcset} sizes={l.pic.sizes} alt={l.name} width={l.pic.width} height={l.pic.height} decoding="async" />;
+          return <li class={`logo logo-${l.size}`}>{l.url ? <a href={l.url} target="_blank" rel="noopener noreferrer" title={l.name}>{img}</a> : img}</li>;
+        })}
+      </ul>
+    </div>
+  )}
+</section>
+</div></div>
+)}
+
+<script>
+  // 數字跳動：區塊捲進畫面時，數字從 0 跳到目標值（約 1.4 秒），
+  // 顏色同時由冷色（天藍）漸變為暖色（珊瑚橘），接近結尾時才明顯轉暖（2026-12-03 Akira 指定）。
+  // 網頁原始內容就是最終數字，所以搜尋引擎、關閉 JavaScript 或偏好「減少動態效果」的訪客都直接看到正確數字。
+  const nums = [...document.querySelectorAll<HTMLElement>('[data-count-to]')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (nums.length && !reduce && 'IntersectionObserver' in window) {
+    const fmt = (n: number) => n.toLocaleString('en-US');
+    // 顏色沿色相環漸變（天藍 → 紫 → 珊瑚橘），中間不會變灰
+    const mix = (t: number) => `color-mix(in oklch shorter hue, var(--coral) ${(t * 100).toFixed(1)}%, var(--sky))`;
+    const run = (el: HTMLElement) => {
+      const box = el.closest<HTMLElement>('.record-number');
+      const target = Number(el.dataset.countTo) || 0;
+      const start = performance.now();
+      const dur = 1400;
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3); // 先快後慢
+        el.textContent = fmt(Math.round(target * eased));
+        // 前半段維持冷色，後半段才逐漸轉暖
+        const w = Math.max(0, (p - 0.45) / 0.55);
+        if (box) box.style.color = mix(w * w * (3 - 2 * w));
+        if (p < 1) requestAnimationFrame(tick);
+        else if (box) box.style.color = '';
+      };
+      requestAnimationFrame(tick);
+    };
+    nums.forEach((el) => {
+      el.textContent = '0';
+      const box = el.closest<HTMLElement>('.record-number');
+      if (box) box.style.color = mix(0);
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { run(e.target as HTMLElement); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    nums.forEach((el) => io.observe(el));
+  }
+</script>
+
+<script>
+  // Logo 牆（2026-12-03 Akira 確認：A 雙排跑馬燈＋逐一浮現；B 靜態雲＋漂浮為備案）
+  // - 6 個以上：分成兩排，一排往左、一排往右無限捲動；滑鼠移上去、鍵盤選到或手指點一下會暫停。
+  // - 少於 6 個、偏好「減少動態效果」或 JavaScript 未執行：維持靜態的雲狀排列。
+  // - 捲到區塊時，Logo 一個接一個淡入。
+  const wall = document.querySelector<HTMLElement>('[data-logo-wall]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (wall && !reduceMotion) {
+    const list = wall.querySelector<HTMLUListElement>('.logo-cloud')!;
+    const originals = [...list.children] as HTMLLIElement[];
+    const MIN_FOR_MARQUEE = 6;
+    const SPEED = 38; // 每秒移動的像素
+
+    const hideClone = (el: HTMLElement) => {
+      el.setAttribute('aria-hidden', 'true');
+      el.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+      el.querySelectorAll('img').forEach((img) => img.setAttribute('alt', ''));
+    };
+
+    const buildMarquee = () => {
+      wall.querySelectorAll('.marquee-row').forEach((r) => r.remove());
+      const rows = [originals.filter((_, i) => i % 2 === 0), originals.filter((_, i) => i % 2 === 1)];
+      rows.forEach((items, r) => {
+        const row = document.createElement('div');
+        row.className = 'marquee-row' + (r === 1 ? ' reverse' : '');
+        const track = document.createElement('div');
+        track.className = 'marquee-track';
+        const set = document.createElement('ul');
+        set.className = 'marquee-set';
+        set.setAttribute('role', 'list');
+        if (r === 0) set.setAttribute('aria-label', '合作單位');
+        items.forEach((li, i) => { li.style.setProperty('--i', String(i)); set.append(li); });
+        track.append(set);
+        row.append(track);
+        wall.append(row);
+        // 一組 Logo 的寬度至少要比畫面寬，捲動時才不會出現空白
+        let guard = 0;
+        while (set.scrollWidth < wall.clientWidth && guard++ < 20) {
+          items.forEach((li) => { const c = li.cloneNode(true) as HTMLElement; hideClone(c); set.append(c); });
+        }
+        const copy = set.cloneNode(true) as HTMLElement; // 第二組：接在後面形成無縫循環
+        hideClone(copy);
+        copy.removeAttribute('aria-label');
+        track.append(copy);
+        track.style.setProperty('--dur', `${Math.round(set.scrollWidth / SPEED)}s`);
+        row.addEventListener('touchstart', () => row.classList.toggle('paused'), { passive: true });
+      });
+      list.hidden = true;
+      wall.classList.add('is-marquee');
+    };
+
+    originals.forEach((li, i) => li.style.setProperty('--i', String(i)));
+    wall.classList.add('will-reveal');
+    // 等所有 Logo 圖檔載入、知道實際寬度後，才計算要複製幾組與捲動速度
+    const ready = Promise.all([...wall.querySelectorAll('img')].map((img) => img.decode().catch(() => undefined)));
+    if (originals.length >= MIN_FOR_MARQUEE) ready.then(() => {
+      buildMarquee();
+      let lastWidth = wall.clientWidth;
+      let timer: number | undefined;
+      window.addEventListener('resize', () => {
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (Math.abs(wall.clientWidth - lastWidth) > 40) { lastWidth = wall.clientWidth; buildMarquee(); }
+        }, 250);
+      });
+    });
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { wall.classList.add('is-in'); io.disconnect(); }
+    }, { threshold: 0.2 });
+    io.observe(wall);
+  }
+</script>
+
