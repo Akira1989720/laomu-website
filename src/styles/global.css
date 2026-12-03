@@ -79,7 +79,7 @@ a.text-link:hover{color:var(--green);border-color:var(--green)}
 }
 @media(max-width:540px){
   .works{padding-block:43px 50px}.services{padding-block:42px 55px}.about{padding-block:45px}.contact{padding-block:42px 50px}
-  .work-row .project-media{aspect-ratio:1.18;height:100%;max-height:155px}.work-row .project-media img{height:100%;max-height:none}
+  .work-row .project-media{width:100%;aspect-ratio:1.18;max-height:155px}.work-row .project-media img{height:100%;max-height:none}
   .contact-details .social-details{column-gap:24px;row-gap:12px}.contact-details div div{gap:14px}.contact-details dt,.contact-details dd{font-size:15px}
   .dock-link svg{width:23px;height:23px}
 }
