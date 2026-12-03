@@ -21,6 +21,7 @@
   // 同一頁內的錨點（例如首頁點「服務項目」）：不用平滑捲動，改成「淡出 → 直接跳到目標 → 淡入」（2026-12-04 Akira 選 A）。
   // 原因：平滑捲動會在一瞬間穿過主視覺，捲動效果被壓縮成閃一下。淡出淡入共用換頁轉場（global.css 最後一段）的設定。
   // 偏好「減少動態效果」或瀏覽器不支援時，直接跳過去。連到其他頁面的錨點照一般換頁處理，不在這裡。
+  // 全站已不使用平滑捲動（global.css 第 69 行），從其他頁回首頁區塊、上一頁／下一頁也都是直接跳。
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href*="#"]');
@@ -31,11 +32,8 @@
     if (!target) return;
     event.preventDefault();
     const jump = () => {
-      const root = document.documentElement;
-      root.style.scrollBehavior = 'auto';
       if (location.hash !== dest.hash) location.hash = dest.hash; // 保留網址上的 #、上一頁，以及鍵盤 Tab 從目標區塊開始
       target.scrollIntoView({ behavior: 'instant' }); // 立刻跳到目標（瀏覽器處理 # 的捲動會晚一步）
-      requestAnimationFrame(() => requestAnimationFrame(() => { root.style.scrollBehavior = ''; }));
     };
     if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(jump);
     else jump();
