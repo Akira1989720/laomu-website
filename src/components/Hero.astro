@@ -4,7 +4,10 @@
 import { img } from '../lib/paths.js';
 import { home, site, newTab } from '../lib/site-content';
 import Txt from './Txt.astro';
+import { picture } from '../lib/images';
 const h = home.hero;
+// 主視覺照片：後台可抽換，網站產生時自動壓縮
+const photo = await picture(h.photo.image, '(max-width: 900px) 100vw, 60vw');
 const accents = ['var(--coral)', 'var(--sky)', 'var(--lavender)', 'var(--yellow)'];
 ---
 <div class="shell">
@@ -17,7 +20,7 @@ const accents = ['var(--coral)', 'var(--sky)', 'var(--lavender)', 'var(--yellow)
     <div class="hero-actions"><a class="yellow-button" data-cue href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(h.primaryButton)}>{h.primaryButton}</a><a class="text-link" href="#works">{h.secondaryLink}</a></div>
   </div>
   <figure class="hero-visual">
-    <img class="hero-photo" src={img('hero.jpg')} alt="夜間大型活動舞台，燈光與觀眾共同構成熱鬧的現場" width="1800" height="1200" fetchpriority="high">
+    <img class="hero-photo" src={photo.src} srcset={photo.srcset} sizes={photo.sizes} alt={h.photo.alt} width={photo.width} height={photo.height} fetchpriority="high">
     <img class="stage" src={img('stage-illustration.png')} alt="" width="719" height="611" aria-hidden="true">
     <figcaption class="studio-caption"><span class="studio-signature" lang="en"><Txt value={h.signature} /></span><span class="caption-rule"><Txt value={h.captionLabel} /></span></figcaption>
   </figure>

@@ -1,14 +1,16 @@
 ---
 // 首頁「關於荖慕」：理念文字與照片。文字可在後台「首頁內容 > 關於荖慕」修改。
-import { img } from '../lib/paths.js';
 import { home } from '../lib/site-content';
 import Txt from './Txt.astro';
 import Eyebrow from './Eyebrow.astro';
+import { picture } from '../lib/images';
 const a = home.about;
+// 關於荖慕照片：後台可抽換，網站產生時自動壓縮
+const photo = await picture(a.photo.image, '(max-width: 900px) 100vw, 50vw');
 ---
 <div class="section-band band-about"><div class="shell">
 <section class="about" id="about" aria-labelledby="about-title">
   <div><Eyebrow value={a.eyebrow} /><h2 id="about-title"><span><Txt value={a.title.line} /></span>{a.title.emphasis.text.trim() && <span><Txt value={a.title.emphasis} /></span>}</h2><p><Txt value={a.body} /></p></div>
-  <img class="about-photo" src={img('about.jpg')} alt="活動現場的家庭與觀眾在草地上相聚，開心向鏡頭揮手" width="1300" height="867" loading="lazy" decoding="async">
+  <img class="about-photo" src={photo.src} srcset={photo.srcset} sizes={photo.sizes} alt={a.photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async">
 </section>
 </div></div>

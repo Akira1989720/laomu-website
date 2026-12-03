@@ -59,6 +59,8 @@ const titlePair = z.object({ line: styledRequired, emphasis: styled });
 // 區塊小標：英文＋中文
 const eyebrow = z.object({ en: z.string(), zh: z.string() });
 const plain = z.string().trim().min(1, '這段文字不可空白');
+// 可在後台抽換的照片：路徑（/images/檔名）＋照片說明
+const photo = z.object({ image: z.string().trim().startsWith('/images/', '照片路徑需為 /images/檔名'), alt: z.string().nullish().transform((v) => v ?? '') });
 
 const siteSchema = z.object({
   seo: z.object({ siteName: plain, homeTitle: plain, description: z.string() }),
@@ -86,6 +88,7 @@ const homeSchema = z.object({
     secondaryLink: plain,
     signature: styled,
     captionLabel: styled,
+    photo,
   }),
   disciplines: z.array(styledRequired).length(4, '四大能力需要剛好 4 項'),
   works: z.object({ eyebrow, title: styledRequired, viewAll: plain }),
@@ -95,7 +98,7 @@ const homeSchema = z.object({
     intro: styled,
     items: z.array(z.object({ title: styledRequired, description: styled })).length(4, '服務項目需要剛好 4 項'),
   }),
-  about: z.object({ eyebrow, title: titlePair, body: styled }),
+  about: z.object({ eyebrow, title: titlePair, body: styled, photo }),
   process: z.object({ title: styledRequired, steps: z.array(styledRequired).length(4, '合作流程需要剛好 4 個步驟') }),
   contact: z.object({ eyebrow, title: styledRequired, button: plain, lineLinkText: plain }),
 });

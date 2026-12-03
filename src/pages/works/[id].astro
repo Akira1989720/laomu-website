@@ -4,7 +4,8 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../../components/Contact.astro';
-import { asset, url } from '../../lib/paths.js';
+import { url } from '../../lib/paths.js';
+import { picture } from '../../lib/images';
 import { getSortedWorks, workUrl } from '../../lib/works.js';
 import { youtubeId } from '../../lib/youtube.js';
 import { site } from '../../lib/site-content';
@@ -23,6 +24,9 @@ const d = work.data;
 const { Content } = await render(work);
 const videoId = youtubeId(d.video);
 const listUrl = url('works/');
+// 封面與現場照片自動壓縮
+const cover = await picture(d.cover, '(max-width: 1440px) 100vw, 1300px');
+const galleryPics = await Promise.all(d.gallery.map((g) => picture(g.image, '(max-width: 540px) 100vw, 50vw')));
 ---
 <BaseLayout title={`${d.title}｜${site.seo.siteName}`} description={d.summary}>
   <div class="shell">
@@ -38,7 +42,7 @@ const listUrl = url('works/');
     </header>
 
     <figure class="case-cover project-media">
-      <img src={asset(d.cover)} alt={d.coverAlt} width="1300" height="855" fetchpriority="high">
+      <img src={cover.src} srcset={cover.srcset} sizes={cover.sizes} alt={d.coverAlt} width={cover.width} height={cover.height} fetchpriority="high">
     </figure>
 
     <div class="case-layout">
@@ -71,9 +75,9 @@ const listUrl = url('works/');
       <section class="case-section" aria-labelledby="case-gallery-title">
         <h2 id="case-gallery-title" class="eyebrow">ON SITE<span class="slash">/</span>現場照片</h2>
         <div class="case-gallery">
-          {d.gallery.map((g) => (
+          {d.gallery.map((g, i) => (
             <figure data-reveal>
-              <div class="project-media"><img src={asset(g.image)} alt={g.caption ?? ''} width="650" height="428" loading="lazy" decoding="async"></div>
+              <div class="project-media"><img src={galleryPics[i].src} srcset={galleryPics[i].srcset} sizes={galleryPics[i].sizes} alt={g.caption ?? ''} width={galleryPics[i].width} height={galleryPics[i].height} loading="lazy" decoding="async"></div>
               {g.caption && <figcaption>{g.caption}</figcaption>}
             </figure>
           ))}

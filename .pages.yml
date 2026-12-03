@@ -3,8 +3,8 @@
 
 # 上傳的圖片存放位置
 media:
-  input: public/images        # 存進儲存庫的這個資料夾
-  output: /images             # 寫進案例資料時的路徑開頭
+  input: src/assets/images    # 存進儲存庫的這個資料夾（網站產生時會自動壓縮、產生多種尺寸）
+  output: /images             # 寫進內容時的路徑開頭
   rename: safe                # 檔名自動整理成網址可用的格式
   extensions: [jpg, jpeg, png]
 
@@ -170,6 +170,12 @@ content:
           - { name: secondaryLink, label: 按鈕旁連結文字, type: string, required: true, options: { maxlength: 10 }, description: 最多 10 字。連到首頁的精選現場 }
           - { name: signature, label: 照片下方英文署名, component: lineShortOptional, description: 最多 16 字 }
           - { name: captionLabel, label: 照片下方小字, component: lineShortOptional, description: 最多 16 字，建議 4～6 字 }
+          - name: photo
+            label: 主視覺照片
+            type: object
+            fields:
+              - { name: image, label: 照片, type: image, required: true, description: 建議橫式、寬 1800px 以上。直接上傳原圖即可，網站會自動壓縮 }
+              - { name: alt, label: 照片說明, type: string, description: 用一句話描述照片內容（給視障者的螢幕報讀與 Google 搜尋） }
       - name: disciplines
         label: 四大能力（主視覺下方的色塊條）
         description: 固定 4 項，色塊顏色依序為珊瑚橘、天藍、薰衣草紫、黃
@@ -217,6 +223,12 @@ content:
               - { name: line, label: 第一行, component: line }
               - { name: emphasis, label: 第二行, component: lineOptional, description: 可留空 }
           - { name: body, label: 說明文字, component: paragraph, description: 按 Enter 可換行（手機版會自動合併成一段） }
+          - name: photo
+            label: 照片
+            type: object
+            fields:
+              - { name: image, label: 照片, type: image, required: true, description: 建議橫式、寬 1300px 以上。直接上傳原圖即可，網站會自動壓縮 }
+              - { name: alt, label: 照片說明, type: string, description: 用一句話描述照片內容（給視障者的螢幕報讀與 Google 搜尋） }
       - name: process
         label: 合作流程
         type: object
@@ -303,6 +315,7 @@ content:
         label: 封面照片
         type: image
         required: true
+        description: 建議橫式、寬 1300px 以上。直接上傳原圖即可，網站會自動壓縮
       - name: coverAlt
         label: 封面照片說明
         type: string

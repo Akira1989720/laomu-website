@@ -3,7 +3,8 @@
 // 第 1 個是大卡片，其餘是右側的小卡片。點卡片會進入案例內頁。
 // 如果沒有任何案例勾選「首頁精選」，就改為顯示最新的 4 個案例，避免區塊空白。
 // 篩選標籤會跳到作品列表頁，並自動套用該分類。
-import { asset, url } from '../lib/paths.js';
+import { url } from '../lib/paths.js';
+import { picture } from '../lib/images';
 import { categories, getSortedWorks, workUrl } from '../lib/works.js';
 import { home } from '../lib/site-content';
 import Txt from './Txt.astro';
@@ -14,6 +15,9 @@ const all = await getSortedWorks();
 const picked = all.filter((w) => w.data.featured);
 const featured = (picked.length > 0 ? picked : all).slice(0, 4);
 const [lead, ...rest] = featured;
+// 封面照片自動壓縮（大卡片與小卡片顯示寬度不同）
+const leadPic = lead ? await picture(lead.data.cover, '(max-width: 900px) 100vw, 60vw') : null;
+const restPics = await Promise.all(rest.map((w) => picture(w.data.cover, '(max-width: 540px) 100vw, (max-width: 900px) 40vw, 25vw')));
 ---
 <div class="section-band band-works"><div class="shell">
 <section class="works" id="works" aria-labelledby="works-title">
@@ -26,12 +30,12 @@ const [lead, ...rest] = featured;
   {lead && (
   <div class="works-grid">
     <article class="featured" data-reveal>
-      <div class="project-media"><img class="featured-photo" src={asset(lead.data.cover)} alt={lead.data.coverAlt} width="1300" height="867" loading="lazy" decoding="async"></div>
+      <div class="project-media"><img class="featured-photo" src={leadPic!.src} srcset={leadPic!.srcset} sizes={leadPic!.sizes} alt={lead.data.coverAlt} width={leadPic!.width} height={leadPic!.height} loading="lazy" decoding="async"></div>
       <div class="project-copy"><p class="project-type">{lead.data.category}｜{lead.data.year}</p><h3><a class="card-link" href={workUrl(lead)}>{lead.data.title}</a></h3>{lead.data.scope.length > 0 && <p class="project-scope">負責範圍｜{lead.data.scope.join('、')}</p>}</div>
     </article>
     <div class="work-list">
-      {rest.map((w) => (
-        <article class="work-row" data-reveal><div class="project-media"><img src={asset(w.data.cover)} alt={w.data.coverAlt} width="650" height="434" loading="lazy" decoding="async"></div><div class="project-copy"><p class="project-type">{w.data.category}｜{w.data.year}</p><h3><a class="card-link" href={workUrl(w)}>{w.data.title}</a></h3>{w.data.scope.length > 0 && <p class="project-scope">負責範圍｜{w.data.scope.join('、')}</p>}</div></article>
+      {rest.map((w, i) => (
+        <article class="work-row" data-reveal><div class="project-media"><img src={restPics[i].src} srcset={restPics[i].srcset} sizes={restPics[i].sizes} alt={w.data.coverAlt} width={restPics[i].width} height={restPics[i].height} loading="lazy" decoding="async"></div><div class="project-copy"><p class="project-type">{w.data.category}｜{w.data.year}</p><h3><a class="card-link" href={workUrl(w)}>{w.data.title}</a></h3>{w.data.scope.length > 0 && <p class="project-scope">負責範圍｜{w.data.scope.join('、')}</p>}</div></article>
       ))}
     </div>
   </div>

@@ -32,6 +32,10 @@
     },
     "captionLabel": {
       "text": "現場製作"
+    },
+    "photo": {
+      "image": "/images/hero.jpg",
+      "alt": "夜間大型活動舞台，燈光與觀眾共同構成熱鬧的現場"
     }
   },
   "disciplines": [
@@ -124,6 +128,10 @@
     },
     "body": {
       "text": "我們想知道誰會來、他們在意什麼，\n再一起決定，這場活動該怎麼發生。"
+    },
+    "photo": {
+      "image": "/images/about.jpg",
+      "alt": "活動現場的家庭與觀眾在草地上相聚，開心向鏡頭揮手"
     }
   },
   "process": {

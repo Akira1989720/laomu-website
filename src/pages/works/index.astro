@@ -4,13 +4,16 @@
 // 所以從案例內頁按「返回」時，會回到同一個篩選結果。
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../../components/Contact.astro';
-import { asset, url } from '../../lib/paths.js';
+import { url } from '../../lib/paths.js';
+import { picture } from '../../lib/images';
 import { categories, categoryKey, getSortedWorks, workUrl } from '../../lib/works.js';
 import { site, worksPage } from '../../lib/site-content';
 import Txt from '../../components/Txt.astro';
 import Eyebrow from '../../components/Eyebrow.astro';
 
 const works = await getSortedWorks();
+// 卡片封面自動壓縮
+const covers = await Promise.all(works.map((w) => picture(w.data.cover, '(max-width: 540px) 100vw, (max-width: 900px) 50vw, 33vw')));
 ---
 <BaseLayout title={`${site.header.nav.works}｜${site.seo.siteName}`} description={worksPage.description}>
   <div class="section-band band-works"><div class="shell">
@@ -29,10 +32,10 @@ const works = await getSortedWorks();
     </div>
     <p class="works-count" aria-live="polite">共 {works.length} 個專案</p>
     <ul class="works-cards">
-      {works.map((work) => (
+      {works.map((work, i) => (
         <li class="work-card" data-category={categoryKey(work.data.category)} data-reveal>
           <a class="work-card-link" href={workUrl(work)}>
-            <div class="project-media"><img src={asset(work.data.cover)} alt={work.data.coverAlt} width="650" height="428" loading="lazy" decoding="async"></div>
+            <div class="project-media"><img src={covers[i].src} srcset={covers[i].srcset} sizes={covers[i].sizes} alt={work.data.coverAlt} width={covers[i].width} height={covers[i].height} loading="lazy" decoding="async"></div>
             <div class="project-copy">
               <p class="project-type">{work.data.category}｜{work.data.year}</p>
               <h2>{work.data.title}</h2>
