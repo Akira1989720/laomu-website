@@ -32,7 +32,7 @@
 .hc-end .hero-subtitle{font-size:28px;max-width:22em}
 .hc-end .hero-body{max-width:34em;opacity:.92}
 .hc-end .hero-actions{margin-top:20px}
-.hc-end .yellow-button{box-shadow:4px 4px 0 #0d1a1d}
+.hc-end .yellow-button{box-shadow:4px 4px 0 #0d1a1d;color:var(--ink)}
 .hc-end .text-link{color:#fff;border-color:#fff}
 .hc-end :is(a,button):focus-visible{outline-color:var(--yellow)}
 .hc-sign{display:flex;align-items:baseline;gap:14px;margin:0;min-width:0}
