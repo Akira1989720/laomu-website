@@ -71,14 +71,14 @@
     "stats": [
       {
         "value": 35,
-        "suffix": "",
+        "suffix": "+",
         "label": {
           "text": "累積活動場次"
         }
       },
       {
         "value": 12,
-        "suffix": "",
+        "suffix": "+",
         "label": {
           "text": "合作單位數"
         }

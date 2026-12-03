@@ -267,6 +267,18 @@ body{overflow-wrap:break-word}                                       /* 很長�
 @media(max-width:540px){.record-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.record-number[data-long]{font-size:36px}}  /* 手機：5 個字以上的數字（如 1,200+）自動縮小 */
 /* 實績數字：改用黑體；最終顏色為珊瑚橘（跳動時由天藍漸變過來）— 2026-12-03 Akira 指定 */
 .record-number{font-family:var(--font-body);font-weight:700;color:var(--coral);letter-spacing:-.03em}
+/* 項目 4：實績數字 計分板翻牌＋依序登場 */
+.record-number{display:flex;align-items:flex-start}
+.record-number .odo{display:inline-flex;user-select:none}
+.odo-col{display:inline-block;height:1em;overflow:hidden}
+.odo-strip{display:flex;flex-direction:column;will-change:transform}
+.odo-strip>span{display:block;height:1em;line-height:1}
+.record-number small{align-self:flex-end;line-height:1.15}
+.record-number small[data-plus]{align-self:flex-start;font-size:.5em;line-height:1;margin-left:.06em;margin-top:.04em}
+.odo-ready .record-label{opacity:0;transform:translateY(var(--rise))}
+.odo-ready.odo-run .record-label{opacity:1;transform:none;transition:opacity var(--motion-in) var(--ease-out) 300ms,transform var(--motion-in) var(--ease-out) 300ms}
+.odo-ready .record-number small{opacity:0;transform:translateY(.25em)}
+.odo-ready.odo-done .record-number small{opacity:1;transform:none;transition:opacity var(--motion-fast) var(--ease-out),transform var(--motion-fast) var(--ease-out)}
 
 /* Logo 牆：無格線的雲狀排列；6 個以上改為雙排跑馬燈（由 TrackRecord.astro 的程式切換） */
 .record-logos{margin-top:44px}

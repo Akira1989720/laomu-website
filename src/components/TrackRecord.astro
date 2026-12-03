@@ -23,7 +23,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
     <ul class="record-stats" role="list">
       {stats.map((s) => (
         <li class="record-stat" aria-label={`${s.label.text} ${fmt(s.value)}${s.suffix}`}>
-          <span class="record-number" data-long={(fmt(s.value) + s.suffix).length > 4 ? "" : undefined} aria-hidden="true"><span data-count-to={s.value}>{fmt(s.value)}</span>{s.suffix && <small>{s.suffix}</small>}</span>
+          <span class="record-number" data-long={(fmt(s.value) + s.suffix).length > 4 ? "" : undefined} aria-hidden="true"><span data-count-to={s.value}>{fmt(s.value)}</span>{s.suffix && <small data-plus={/^[+＋]$/.test(s.suffix) ? "" : undefined}>{s.suffix}</small>}</span>
           <span class="record-label" aria-hidden="true"><Txt value={s.label} /></span>
         </li>
       ))}
@@ -44,43 +44,77 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 )}
 
 <script>
-  // 數字跳動：區塊捲進畫面時，數字從 0 跳到目標值（約 1.6 秒，2026-12-04 Akira 指定），
-  // 顏色同時由冷色（天藍）漸變為暖色（珊瑚橘），接近結尾時才明顯轉暖（2026-12-03 Akira 指定）。
-  // 網頁原始內容就是最終數字，所以搜尋引擎、關閉 JavaScript 或偏好「減少動態效果」的訪客都直接看到正確數字。
+  // 數字：計分板翻牌＋依序登場（項目 4，2026-12-04 Akira 定案）
+  // - 每一位數字像計分板一樣往上滾動停下：個位多轉兩圈、十位一圈、更高位直接滾到目標；高位先停、個位最後停（總長 1.6 秒）。
+  // - 兩個以上的數字依序開始，間隔 200ms；說明文字在數字開始後 300ms 淡入；「+」等小字在數字停下時出現。
+  // - 顏色由天藍漸變為珊瑚橘，接近結尾時才明顯轉暖（2026-12-03 Akira 指定）。
+  // - 網頁原始內容就是最終數字：搜尋引擎、關閉 JavaScript 或偏好「減少動態效果」的訪客都直接看到正確數字。
   const nums = [...document.querySelectorAll<HTMLElement>('[data-count-to]')];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (nums.length && !reduce && 'IntersectionObserver' in window) {
-    const fmt = (n: number) => n.toLocaleString('en-US');
-    // 顏色沿色相環漸變（天藍 → 紫 → 珊瑚橘），中間不會變灰
+    const DUR = 1600, STAGGER = 200, PLACE_STEP = 120;
+    const EASE = 'cubic-bezier(.2,.7,.2,1)'; // 同 --ease-out
     const mix = (t: number) => `color-mix(in oklch shorter hue, var(--coral) ${(t * 100).toFixed(1)}%, var(--sky))`;
-    const run = (el: HTMLElement) => {
+    type Col = { strip: HTMLElement; steps: number; place: number };
+    type Stat = { stat: HTMLElement; box: HTMLElement | null; cols: Col[] };
+    const stats: Stat[] = [];
+    nums.forEach((el) => {
+      const stat = el.closest<HTMLElement>('.record-stat')!;
       const box = el.closest<HTMLElement>('.record-number');
-      const target = Number(el.dataset.countTo) || 0;
+      const text = (Number(el.dataset.countTo) || 0).toLocaleString('en-US');
+      let place = text.replace(/\D/g, '').length;
+      const cols: Col[] = [];
+      el.textContent = '';
+      el.classList.add('odo');
+      for (const ch of text) {
+        if (!/\d/.test(ch)) { // 千分位逗號：不滾動
+          const sep = document.createElement('span');
+          sep.className = 'odo-sep';
+          sep.textContent = ch;
+          el.append(sep);
+          continue;
+        }
+        place -= 1; // 0＝個位、1＝十位……
+        const loops = place === 0 ? 2 : place === 1 ? 1 : 0;
+        const steps = loops * 10 + Number(ch);
+        const col = document.createElement('span');
+        col.className = 'odo-col';
+        const strip = document.createElement('span');
+        strip.className = 'odo-strip';
+        for (let i = 0; i <= steps; i += 1) {
+          const d = document.createElement('span');
+          d.textContent = String(i % 10);
+          strip.append(d);
+        }
+        col.append(strip);
+        el.append(col);
+        cols.push({ strip, steps, place });
+      }
+      if (box) box.style.color = mix(0);
+      stat.classList.add('odo-ready');
+      stats.push({ stat, box, cols });
+    });
+    const run = (s: Stat) => {
+      s.stat.classList.add('odo-run');
+      s.cols.forEach((c) => {
+        c.strip.style.transition = `transform ${DUR - c.place * PLACE_STEP}ms ${EASE}`;
+        c.strip.style.transform = `translateY(${-c.steps}em)`;
+      });
       const start = performance.now();
-      const dur = 1600;
       const tick = (now: number) => {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3); // 先快後慢
-        el.textContent = fmt(Math.round(target * eased));
-        // 前半段維持冷色，後半段才逐漸轉暖
-        const w = Math.max(0, (p - 0.45) / 0.55);
-        if (box) box.style.color = mix(w * w * (3 - 2 * w));
+        const p = Math.min(1, (now - start) / DUR);
+        const w = Math.max(0, (p - 0.45) / 0.55); // 前半段維持冷色，後半段才逐漸轉暖
+        if (s.box) s.box.style.color = mix(w * w * (3 - 2 * w));
         if (p < 1) requestAnimationFrame(tick);
-        else if (box) box.style.color = '';
+        else { if (s.box) s.box.style.color = ''; s.stat.classList.add('odo-done'); }
       };
       requestAnimationFrame(tick);
     };
-    nums.forEach((el) => {
-      el.textContent = '0';
-      const box = el.closest<HTMLElement>('.record-number');
-      if (box) box.style.color = mix(0);
-    });
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { run(e.target as HTMLElement); io.unobserve(e.target); }
-      });
+      const hits = entries.filter((e) => e.isIntersecting).map((e) => stats.find((s) => s.stat === e.target)!);
+      hits.forEach((s, i) => { io.unobserve(s.stat); setTimeout(() => run(s), i * STAGGER); });
     }, { threshold: 0.4 });
-    nums.forEach((el) => io.observe(el));
+    stats.forEach((s) => io.observe(s.stat));
   }
 </script>
 
