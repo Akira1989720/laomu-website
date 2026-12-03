@@ -161,20 +161,29 @@ content:
           - name: title
             label: 大標題
             type: object
+            description: 字裡會填入主視覺照片，往下捲時鏡頭會穿過第二行的第一個字。整句建議 8 字以內，太長時字會自動縮小。全形「，」「！」會自動縮小並變成黃色。
             fields:
-              - { name: line, label: 第一行, component: line, description: 字級很大，建議 3～5 字 }
-              - { name: emphasis, label: 強調句（綠色大字）, component: lineOptional, description: 可留空。字級很大，建議 3～5 字 }
+              - name: line
+                label: 第一行
+                type: object
+                fields:
+                  - { name: text, label: false, type: string, required: true, description: 建議 3～4 字 }
+              - name: emphasis
+                label: 第二行
+                type: object
+                fields:
+                  - { name: text, label: false, type: string, description: 可留空（留空時鏡頭從第一行的第一個字穿進去）。建議 3～4 字 }
           - { name: subtitle, label: 副標題, component: paragraph }
           - { name: body, label: 介紹文字, component: paragraph, description: 按 Enter 可換行（手機版會自動合併成一段） }
           - { name: primaryButton, label: 黃色按鈕文字, type: string, required: true, options: { maxlength: 14 }, description: 最多 14 字。按鈕連到官方 LINE（連結在「網站共用設定」） }
           - { name: secondaryLink, label: 按鈕旁連結文字, type: string, required: true, options: { maxlength: 10 }, description: 最多 10 字。連到首頁的精選現場 }
-          - { name: signature, label: 照片下方英文署名, component: lineShortOptional, description: 最多 16 字 }
-          - { name: captionLabel, label: 照片下方小字, component: lineShortOptional, description: 最多 16 字，建議 4～6 字 }
+          - { name: signature, label: 穿進照片後右下角英文署名, component: lineShortOptional, description: 最多 16 字 }
+          - { name: captionLabel, label: 穿進照片後右下角小字, component: lineShortOptional, description: 最多 16 字，建議 4～6 字 }
           - name: photo
             label: 主視覺照片
             type: object
             fields:
-              - { name: image, label: 照片, type: image, required: true, description: 建議橫式、寬 1800px 以上。直接上傳原圖即可，網站會自動壓縮 }
+              - { name: image, label: 照片, type: image, required: true, description: 建議橫式、寬 1800px 以上，選色彩飽和、不要太亮的照片（例如有舞台燈光的夜景）。這張照片會填進大標題的字裡，也會在往下捲時變成滿版背景。直接上傳原圖即可，網站會自動壓縮。 }
               - { name: alt, label: 照片說明, type: string, description: 用一句話描述照片內容（給視障者的螢幕報讀與 Google 搜尋） }
       - name: disciplines
         label: 四大能力（主視覺下方的色塊條）

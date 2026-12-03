@@ -150,6 +150,9 @@ export default function laomuFonts() {
         const siteChars = await collectSiteChars(distDir);
         const data = await Promise.all(DATA_FILES.map(async (f) => JSON.parse(await readFile(path.join(root, f), 'utf8'))));
         const usage = collectFontUsage(...data);
+        // 主視覺大標題用到的字（Laomu Hero 只需要這些字，檔案很小）＋會被自動縮小變黃的全形標點
+        const heroTitle = data[0]?.hero?.title ?? {};
+        const heroChars = new Set([...`${heroTitle.line?.text ?? ''}${heroTitle.emphasis?.text ?? ''}，！。、？ `.replace(/[\t\n\r]/g, '')].map((ch) => ch.codePointAt(0)));
         // 同一個字型檔＋粗細只做一份；一份檔案可以有好幾個名稱（預設字型的名稱、後台字體的名稱）
         const variants = new Map();
         const variant = ({ pkg, weight }) => {
@@ -159,9 +162,12 @@ export default function laomuFonts() {
         };
         for (const f of DEFAULT_FONTS) {
           const v = variant(f);
-          siteChars.forEach((c) => v.chars.add(c)); // 預設字型要能顯示全站所有的字
+          // 預設字型要能顯示全站所有的字；主視覺大標題字型只需要大標題的字
+          (f.chars === 'heroTitle' ? heroChars : siteChars).forEach((c) => v.chars.add(c));
           v.names.push({ family: f.alias, weight: f.cssWeight });
-          v.preload ||= f.preload;
+          // preload：true＝每一頁；'home'＝只在首頁
+          if (f.preload === true) v.preload = true;
+          else if (f.preload && !v.preload) v.preload = f.preload;
           v.labels.push(f.label);
         }
         for (const [code, text] of usage) {
@@ -189,7 +195,7 @@ export default function laomuFonts() {
             for (const n of v.names) {
               css += `@font-face{font-family:'${n.family}';font-style:normal;font-weight:${n.weight};font-display:swap;src:url(./${name}) format('woff2');unicode-range:${toUnicodeRange(part.chars)}}\n`;
             }
-            if (i === 0 && v.preload) preloads.push(`${base}fonts/${name}`);
+            if (i === 0 && v.preload) preloads.push({ href: `${base}fonts/${name}`, homeOnly: v.preload === 'home' });
           }
           report.push(`${v.pkg} ${v.weight}：${plan.length} 個檔、共 ${(total / 1024).toFixed(1)} KB（${v.labels.join('、')}）`);
           if (missing.length) logger.warn(`${v.pkg} ${v.weight} 沒有這些字，會改用電腦內建字型顯示：${String.fromCodePoint(...missing)}`);
@@ -199,9 +205,11 @@ export default function laomuFonts() {
         for (const pkg of new Set([...variants.values()].map((v) => v.pkg))) {
           await copyFile(path.join(root, 'node_modules', '@fontsource', pkg, 'LICENSE'), path.join(outDir, `LICENSE-${pkg}.txt`));
         }
-        // 在每一頁的 <head> 加上預先下載（preload）最先會看到的字型
-        const tags = preloads.map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('');
+        // 在每一頁的 <head> 加上預先下載（preload）最先會看到的字型（只有首頁用的字型只加在首頁）
+        const homeFile = path.join(distDir, 'index.html');
         for (const file of await listFiles(distDir, '.html')) {
+          const tags = preloads.filter((p) => !p.homeOnly || file === homeFile)
+            .map((p) => `<link rel="preload" href="${p.href}" as="font" type="font/woff2" crossorigin>`).join('');
           const html = await readFile(file, 'utf8');
           if (html.includes('</head>')) await writeFile(file, html.replace('</head>', `${tags}</head>`));
         }

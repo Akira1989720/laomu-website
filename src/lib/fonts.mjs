@@ -22,11 +22,14 @@ export const FONT_OPTIONS = {
 //        後台選了同一款字的其他粗細（例如 H4 昭源黑體 600）也不會影響預設字型。
 //        後台選的字體和預設字型是同一個檔案時（例如 S2），兩邊共用同一個檔案，不會重複下載。
 // cssWeight：CSS 裡哪些粗細用這個檔案（700 也負責寫 600 的粗字，避免瀏覽器自己硬加粗）。
-// preload：最先會看到的兩個字型，在頁面一開始就先下載。
+// preload：最先會看到的字型，在頁面一開始就先下載（'home'＝只在首頁）。
+// chars：'heroTitle'＝只放主視覺大標題用到的字（其他預設字型放全站所有的字）。
 export const DEFAULT_FONTS = [
   { label: '標題：思源宋體 600', alias: 'Laomu Title', pkg: 'noto-serif-tc', weight: 600, cssWeight: '600', preload: true },
   { label: '內文：昭源黑體 400', alias: 'Laomu Body', pkg: 'chiron-hei-hk', weight: 400, cssWeight: '400', preload: true },
   { label: '粗字與實績數字：昭源黑體 700', alias: 'Laomu Body', pkg: 'chiron-hei-hk', weight: 700, cssWeight: '600 700', preload: false },
+  // 主視覺改版（方案 C，2026-12-03 Akira 定案）：大標題用 S3 思源宋體・特粗，字裡填入主視覺照片。
+  { label: '主視覺大標題：思源宋體 900', alias: 'Laomu Hero', pkg: 'noto-serif-tc', weight: 900, cssWeight: '900', preload: 'home', chars: 'heroTitle' },
 ];
 
 // 從後台內容中找出「有被選用」的字體，以及每個字體實際要顯示的文字

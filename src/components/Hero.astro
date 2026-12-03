@@ -1,33 +1,162 @@
 ---
-// 首頁主視覺：「荖慕，開場！」標題、介紹文字、主照片、小舞台插畫，以及下方的四大能力條。
-// 文字可在後台「首頁內容 > 主視覺／四大能力」修改。
+// 首頁主視覺（方案 C：照片透過文字，2026-12-03 Akira 定案）＋下方的四大能力條。
+// 規格：專案文件「荖慕工作室｜交接規格 主視覺改版（方案C）」。
+// 結構：捲動跑道 .hero-c → 黏在頁首下方的舞台 .hc-stage → 三個圖層
+//   1. .hc-photo 滿版照片＋深色漸層（開始時透明）
+//   2. .hc-intro 白底開場畫面：插畫、服務類別小字、大標題（字裡填入照片）、副標題、介紹文字、按鈕
+//   3. .hc-end 穿進照片後的文字（開始時透明，鍵盤與螢幕閱讀器碰不到）
+// 捲動動畫由下方程式加上 .is-scrolly 後才啟動；關掉動畫或沒有 JavaScript 時，只顯示靜態的開場畫面。
+// 文字可在後台「首頁內容 > 主視覺／四大能力」修改。大標題不套用後台樣式（會蓋掉照片填字）。
 import { img } from '../lib/paths.js';
 import { home, site, newTab } from '../lib/site-content';
 import Txt from './Txt.astro';
 import { picture } from '../lib/images';
+import { heroTitleLines } from '../lib/hero-title.js';
 const h = home.hero;
-// 主視覺照片：後台可抽換，網站產生時自動壓縮
-const photo = await picture(h.photo.image, '(max-width: 900px) 100vw, 60vw');
+// 主視覺照片：後台可抽換，網站產生時自動壓縮。滿版顯示，所以 sizes 是整個螢幕寬
+const photo = await picture(h.photo.image, '100vw');
+// 填進標題字裡的照片：用寬約 1200px 的版本就夠了（沒有時用最接近的）
+const candidates = photo.srcset.split(',').map((s) => s.trim().split(/\s+/)).map(([u, w]) => ({ u, w: parseInt(w) }));
+const titlePhoto = (candidates.filter((c) => c.w >= 1200).sort((a, b) => a.w - b.w)[0] ?? candidates.sort((a, b) => b.w - a.w)[0])?.u ?? photo.src;
+const titleLines = heroTitleLines(h.title.line.text, h.title.emphasis.text);
 const accents = ['var(--coral)', 'var(--sky)', 'var(--lavender)', 'var(--yellow)'];
 ---
-<div class="shell">
-<section class="hero" id="home" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="hero-kicker">{h.kicker.map((k, i) => (i > 0 ? <Fragment><b>／</b><Txt value={k} /></Fragment> : <Txt value={k} />))}</p>
-    <h1 id="hero-title"><span><Txt value={h.title.line} /></span>{h.title.emphasis.text.trim() && <span class="opening"><Txt value={h.title.emphasis} /></span>}</h1>
-    <p class="hero-subtitle"><Txt value={h.subtitle} /></p>
-    <p class="hero-body"><Txt value={h.body} /></p>
-    <div class="hero-actions"><a class="yellow-button" data-cue href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(h.primaryButton)}>{h.primaryButton}</a><a class="text-link" href="#works">{h.secondaryLink}</a></div>
+<section class="hero-c" id="home" aria-labelledby="hero-title">
+  <div class="hc-stage">
+    <div class="hc-photo">
+      <img src={photo.src} srcset={photo.srcset} sizes="100vw" alt={h.photo.alt} width={photo.width} height={photo.height} fetchpriority="high">
+    </div>
+    <div class="hc-intro">
+      <img class="hc-illust" src={img('stage-illustration.png')} alt="" aria-hidden="true" width="719" height="611">
+      <p class="hero-kicker">{h.kicker.map((k, i) => (i > 0 ? <Fragment><b>／</b><Txt value={k} /></Fragment> : <Txt value={k} />))}</p>
+      <h1 id="hero-title" class="hc-title" style={`--hero-photo:url(${titlePhoto})`}>{titleLines.map((line) => <span class="hc-line" set:html={line} />)}</h1>
+      <div class="hc-low">
+        <div><p class="hero-subtitle"><Txt value={h.subtitle} /></p><p class="hero-body"><Txt value={h.body} /></p></div>
+        <div class="hero-actions"><a class="yellow-button" data-cue href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(h.primaryButton)}>{h.primaryButton}</a><a class="text-link" href="#works">{h.secondaryLink}</a></div>
+      </div>
+    </div>
+    <div class="hc-end" aria-hidden="true" inert>
+      <div>
+        <p class="hero-subtitle"><Txt value={h.subtitle} /></p><p class="hero-body"><Txt value={h.body} /></p>
+        <div class="hero-actions"><a class="yellow-button" data-cue href={site.contact.lineUrl} target="_blank" rel="noopener noreferrer" aria-label={newTab(h.primaryButton)}>{h.primaryButton}</a><a class="text-link" href="#works">{h.secondaryLink}</a></div>
+      </div>
+      <p class="hc-sign"><span class="studio-signature" lang="en"><Txt value={h.signature} /></span><span class="hc-caption"><Txt value={h.captionLabel} /></span></p>
+    </div>
+    <p class="hc-hint" aria-hidden="true">往下捲動，走進現場<i></i></p>
   </div>
-  <figure class="hero-visual">
-    <img class="hero-photo" src={photo.src} srcset={photo.srcset} sizes={photo.sizes} alt={h.photo.alt} width={photo.width} height={photo.height} fetchpriority="high">
-    <img class="stage" src={img('stage-illustration.png')} alt="" width="719" height="611" aria-hidden="true">
-    <figcaption class="studio-caption"><span class="studio-signature" lang="en"><Txt value={h.signature} /></span><span class="caption-rule"><Txt value={h.captionLabel} /></span></figcaption>
-  </figure>
 </section>
+<div class="shell">
 <div class="disciplines" aria-label={home.disciplines.map((d) => d.text.split(' ')[0]).join('、')}>
   {home.disciplines.map((d, i) => (
     <span style={`--accent:${accents[i]}`}><i class="swatch" aria-hidden="true"></i><Txt value={d} /></span>
   ))}
 </div>
 </div>
+
+<script>
+  // 主視覺捲動動畫（方案 C）與大標題自動縮小。規格第 5 節。
+  // - 有 JavaScript、而且訪客沒有開「減少動態效果」時，才加上 .is-scrolly 啟動捲動動畫。
+  // - 只改 transform 和 opacity，不動排版；捲動事件用 requestAnimationFrame 合併，每格畫面只算一次。
+  // - 大標題太高時自動縮小（電腦版不超過舞台高度的 40%，900px 以下 42%，最小 40px），靜態模式也會執行。
+  const section = document.querySelector<HTMLElement>('.hero-c');
+  if (section) {
+    const $ = <T extends HTMLElement>(s: string) => section.querySelector<T>(s)!;
+    const stage = $('.hc-stage');
+    const title = $('.hc-title');
+    const zoom = title.querySelector<HTMLElement>('.hc-zoom');
+    const photo = $('.hc-photo');
+    const photoImg = $<HTMLImageElement>('.hc-photo img');
+    const kicker = $('.hc-intro .hero-kicker');
+    const low = $('.hc-low');
+    const illust = $('.hc-illust');
+    const end = $('.hc-end');
+    const hint = $('.hc-hint');
+    const animated = [title, photo, photoImg, kicker, low, illust, end, hint];
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = matchMedia('(max-width: 900px)');
+    const c = (x: number) => Math.max(0, Math.min(1, x));
+    const headerHeight = () => parseFloat(getComputedStyle(section).getPropertyValue('--hh')) || 0;
+    let scrolly = false;
+    let visible = true;
+    let frame = 0;
+    let atEnd: boolean | null = null;
+
+    // 鏡頭穿過的字：放大的中心點＝字的正中間、字高的 55%（offsetLeft/Top 不受 transform 影響）
+    function setOrigin() {
+      if (!zoom) return;
+      title.style.transformOrigin = `${zoom.offsetLeft + zoom.offsetWidth / 2}px ${zoom.offsetTop + zoom.offsetHeight * 0.55}px`;
+    }
+
+    // 「往下捲動」提示太靠近上方的文字或按鈕時（矮螢幕、文字很長時）自動隱藏，避免重疊（Akira 2026-12-03 選 A）
+    function placeHint() {
+      if (!scrolly) return;
+      hint.classList.remove('is-off');
+      const gap = hint.getBoundingClientRect().top - low.getBoundingClientRect().bottom;
+      hint.classList.toggle('is-off', gap < 8);
+    }
+
+    // 大標題自動縮小
+    function fit() {
+      title.style.fontSize = '';
+      const stageHeight = scrolly ? stage.clientHeight : innerHeight - headerHeight();
+      const max = stageHeight * (narrow.matches ? 0.42 : 0.4);
+      let size = parseFloat(getComputedStyle(title).fontSize);
+      while (title.offsetHeight > max && size > 40) {
+        size = Math.max(40, size - 4);
+        title.style.fontSize = `${size}px`;
+      }
+      setOrigin();
+      placeHint();
+    }
+
+    // 鍵盤與螢幕閱讀器只碰得到目前看得到的那一組按鈕
+    function setEnd(on: boolean) {
+      if (on === atEnd) return;
+      atEnd = on;
+      end.inert = !on;
+      if (on) end.removeAttribute('aria-hidden'); else end.setAttribute('aria-hidden', 'true');
+      low.inert = on;
+    }
+
+    function update() {
+      frame = 0;
+      if (!scrolly) return;
+      const run = section.offsetHeight - stage.offsetHeight;
+      const p = run > 0 ? c((headerHeight() - section.getBoundingClientRect().top) / run) : 0;
+      const e = c(p / 0.7) ** 3; // 先慢後快
+      title.style.transform = `scale(${1 + 16 * e})`; // 最多放大 17 倍
+      title.style.opacity = String(1 - c((p - 0.5) / 0.18));
+      const po = c((p - 0.42) / 0.25);
+      photo.style.opacity = String(po);
+      photoImg.style.transform = `scale(${1.2 - 0.2 * po})`; // 照片從 1.2 倍縮回 1 倍
+      const lo = 1 - c(p / 0.16); // 小字、說明、按鈕、插畫一起淡出
+      for (const el of [kicker, low, illust]) el.style.opacity = String(lo);
+      const eo = c((p - 0.72) / 0.15);
+      end.style.opacity = String(eo);
+      end.style.transform = `translateY(${(1 - eo) * 20}px)`;
+      hint.style.opacity = String(1 - c(p / 0.06));
+      setEnd(eo > 0.5);
+    }
+    const request = () => { if (scrolly && visible && !frame) frame = requestAnimationFrame(update); };
+
+    function setMode() {
+      scrolly = !motion.matches;
+      section.classList.toggle('is-scrolly', scrolly);
+      for (const el of animated) el.removeAttribute('style'); // 清掉所有 inline style
+      title.style.setProperty('--hero-photo', titlePhoto);
+      atEnd = null;
+      setEnd(false);
+      fit();
+      update();
+    }
+
+    const titlePhoto = title.style.getPropertyValue('--hero-photo');
+    setMode();
+    motion.addEventListener('change', setMode);
+    addEventListener('scroll', request, { passive: true });
+    new ResizeObserver(() => { fit(); if (scrolly) update(); }).observe(stage);
+    document.fonts?.ready.then(() => { fit(); if (scrolly) update(); });
+    // 區塊完全離開畫面時停止計算
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) request(); }).observe(section);
+  }
+</script>
