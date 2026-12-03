@@ -307,6 +307,8 @@ body{overflow-wrap:break-word}                                       /* 很長�
 @media(max-width:540px){.record-logos{margin-top:30px}.logo-cloud{gap:18px 30px}.marquee-set{gap:32px;padding-right:32px}.logo-large img{max-height:52px;max-width:160px}.logo-medium img{max-height:38px;max-width:128px}.logo-small img{max-height:28px;max-width:100px}.logo-cloud .logo:nth-child(3n+2),.marquee-set .logo:nth-child(3n+2){margin-top:16px}.logo-cloud .logo:nth-child(4n+3),.marquee-set .logo:nth-child(4n+3){margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.logo img{transition:none}}
 /* 項目 6 換頁轉場（方案 B）：舊頁淡出、新頁淡入上浮；頁首與聯絡按鈕不動。
+   2026-12-04 Akira 調慢：舊頁 300ms 淡出、新頁 500ms 淡入（新頁內容約 0.5 秒完整出現，不快於 0.5 秒）。
+   同一頁內的錨點跳轉（site.js）也共用這組淡出淡入。
    整段包在「沒有開啟減少動態效果」裡，開啟的訪客完全不播放轉場。 */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -323,8 +325,8 @@ body{overflow-wrap:break-word}                                       /* 很長�
   ::view-transition-new(contact-dock) { animation: none; }
 
   /* 整頁內容 */
-  ::view-transition-old(root) { animation: laomu-page-out 120ms var(--ease-out, ease-out) both; }
-  ::view-transition-new(root) { animation: laomu-page-in 250ms var(--ease-out, ease-out) both; }
+  ::view-transition-old(root) { animation: laomu-page-out 300ms var(--ease-out, ease-out) both; }
+  ::view-transition-new(root) { animation: laomu-page-in 500ms var(--ease-out, ease-out) both; }
 }
 @keyframes laomu-page-out { to { opacity: 0; } }
 @keyframes laomu-page-in  { from { opacity: 0; transform: translateY(var(--rise, 14px)); } }
