@@ -63,40 +63,41 @@
 /* ===== 主視覺開場動畫（版本二：搭建現場，2026-12-04 Akira 定案） =====
    .is-intro 加在 .hero-c 上就開始播放；拿掉就是結束畫面（搭好、燈亮著）。
    所有「還沒出現」的樣子都只寫在動畫的起點裡，所以減少動態效果、沒有 JavaScript、列印時，自然就是結束畫面。
-   時間從加上 .is-intro 那一刻起算。插畫的數字是 SVG 座標（寬 735 單位）。 */
+   時間從加上 .is-intro 那一刻起算。插畫的數字是 SVG 座標（寬 735 單位）。
+   2026-12-04 Akira 指定搭台放慢：A 段（搭台、亮燈）的時間、長度、間隔都是規格的 1.3 倍（約 2.5 秒 → 3.2 秒），B 段長度不變、順延到 3.185 秒開始。 */
 @media (prefers-reduced-motion: no-preference){
   .hc-illust *{transform-box:view-box}
   /* A-1 平台：從中心稍微放大並淡入 */
-  .is-intro #st-platform{transform-origin:366px 432px;animation:stPop .5s var(--ease-out) .2s both}
+  .is-intro #st-platform{transform-origin:366px 432px;animation:stPop .65s var(--ease-out) .26s both}
   /* A-2 布幕：4 片從底部依序立起（每片的轉軸寫在 SVG 的 style 裡） */
-  .is-intro .hc-illust .panel{animation:stRaise .4s var(--ease-out) calc(.55s + var(--i) * 70ms) both}
+  .is-intro .hc-illust .panel{animation:stRaise .52s var(--ease-out) calc(.715s + var(--i) * 91ms) both}
   /* A-3 拱門：從底部往上拉起 */
-  .is-intro #st-arch-big{transform-origin:453px 383px;animation:stRaise .5s var(--ease-out) .7s both}
-  .is-intro #st-arch-yellow{transform-origin:425.5px 411px;animation:stRaise .5s var(--ease-out) .85s both}
+  .is-intro #st-arch-big{transform-origin:453px 383px;animation:stRaise .65s var(--ease-out) .91s both}
+  .is-intro #st-arch-yellow{transform-origin:425.5px 411px;animation:stRaise .65s var(--ease-out) 1.105s both}
   /* A-4 階梯：由下往上一階一階放上去 */
-  .is-intro #st-stairs .step{animation:stStep .3s var(--ease-out) calc(1s + var(--i) * 60ms) both}
-  .is-intro #st-stairs-front .step{animation:stStep .3s var(--ease-out) calc(1.03s + var(--i) * 60ms) both}
+  .is-intro #st-stairs .step{animation:stStep .39s var(--ease-out) calc(1.3s + var(--i) * 78ms) both}
+  .is-intro #st-stairs-front .step{animation:stStep .39s var(--ease-out) calc(1.339s + var(--i) * 78ms) both}
   /* A-5 軌道從左畫到右，燈具跟著出現 */
-  .is-intro #st-track{transform-origin:182px 5px;animation:stTrack .4s var(--ease-out) 1.4s both}
-  .is-intro #st-lamps-l,.is-intro #st-light-l .lit-head{animation:stFade .25s var(--ease-out) 1.45s both}
-  .is-intro #st-lamps-r,.is-intro #st-light-r .lit-head{animation:stFade .25s var(--ease-out) 1.62s both}
-  /* A-6 亮燈：燈頭轉黃、光束從燈頭往下伸出、地上的光圈出現。左燈 1.70 秒、右燈 1.95 秒 */
+  .is-intro #st-track{transform-origin:182px 5px;animation:stTrack .52s var(--ease-out) 1.82s both}
+  .is-intro #st-lamps-l,.is-intro #st-light-l .lit-head{animation:stFade .325s var(--ease-out) 1.885s both}
+  .is-intro #st-lamps-r,.is-intro #st-light-r .lit-head{animation:stFade .325s var(--ease-out) 2.106s both}
+  /* A-6 亮燈：燈頭轉黃、光束從燈頭往下伸出、地上的光圈出現。左燈 2.21 秒、右燈 2.535 秒 */
   #st-light-l .beam{transform-origin:252.3px 57.1px}
   #st-light-r .beam{transform-origin:614.7px 185.6px}
-  .is-intro #st-light-l .glow{animation:stFade .25s var(--ease-out) 1.7s both}
-  .is-intro #st-light-r .glow{animation:stFade .25s var(--ease-out) 1.95s both}
-  .is-intro #st-light-l .beam{animation:stBeamL .5s var(--ease-out) 1.7s both}
-  .is-intro #st-light-r .beam{animation:stBeamR .5s var(--ease-out) 1.95s both}
-  .is-intro #st-light-l .pool{animation:stFade .4s var(--ease-out) 2s both}
-  .is-intro #st-light-r .pool{animation:stFade .4s var(--ease-out) 2.25s both}
+  .is-intro #st-light-l .glow{animation:stFade .325s var(--ease-out) 2.21s both}
+  .is-intro #st-light-r .glow{animation:stFade .325s var(--ease-out) 2.535s both}
+  .is-intro #st-light-l .beam{animation:stBeamL .65s var(--ease-out) 2.21s both}
+  .is-intro #st-light-r .beam{animation:stBeamR .65s var(--ease-out) 2.535s both}
+  .is-intro #st-light-l .pool{animation:stFade .52s var(--ease-out) 2.6s both}
+  .is-intro #st-light-r .pool{animation:stFade .52s var(--ease-out) 2.925s both}
   /* A-6 標題：字裡的照片跟著燈從暗變亮（35% → 約 55% → 100%），結束時拿掉 filter。
      B 標題照片 13.5 秒內極慢地上下漂移一次，回到原位 */
-  .is-intro .hc-title{animation:stTitleLight .75s var(--ease-out) 1.7s both,stTitleDrift 13.5s ease-in-out 2.45s both}
+  .is-intro .hc-title{animation:stTitleLight .975s var(--ease-out) 2.21s both,stTitleDrift 13.5s ease-in-out 3.185s both}
   /* B 燈光擺動：以燈頭為軸 ±6°，一個來回 9 秒，擺 1.5 個來回後停在正中間。兩盞往相反方向擺 */
   #st-light-l{transform-origin:247px 41.5px}
   #st-light-r{transform-origin:623.5px 171.7px}
-  .is-intro #st-light-l{animation:stSwayL 9s linear 2.45s 1.5 both}
-  .is-intro #st-light-r{animation:stSwayR 9s linear 2.45s 1.5 both}
+  .is-intro #st-light-l{animation:stSwayL 9s linear 3.185s 1.5 both}
+  .is-intro #st-light-r{animation:stSwayR 9s linear 3.185s 1.5 both}
   /* B 暫停：滑鼠移到插畫上時，擺動和漂移暫停，移開後繼續（和 Logo 跑馬燈相同的做法） */
   .is-intro .hc-illust:hover #st-light-l,.is-intro .hc-illust:hover #st-light-r,.is-intro .hc-illust:hover ~ .hc-title{animation-play-state:paused}
 }
