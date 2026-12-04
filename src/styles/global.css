@@ -60,6 +60,57 @@
   .hc-sign .studio-signature{font-size:20px}
 }
 @media(max-width:540px){.hero-c{--hh:72px}}
+/* ===== 主視覺開場動畫（版本二：搭建現場，2026-12-04 Akira 定案） =====
+   .is-intro 加在 .hero-c 上就開始播放；拿掉就是結束畫面（搭好、燈亮著）。
+   所有「還沒出現」的樣子都只寫在動畫的起點裡，所以減少動態效果、沒有 JavaScript、列印時，自然就是結束畫面。
+   時間從加上 .is-intro 那一刻起算。插畫的數字是 SVG 座標（寬 735 單位）。 */
+@media (prefers-reduced-motion: no-preference){
+  .hc-illust *{transform-box:view-box}
+  /* A-1 平台：從中心稍微放大並淡入 */
+  .is-intro #st-platform{transform-origin:366px 432px;animation:stPop .5s var(--ease-out) .2s both}
+  /* A-2 布幕：4 片從底部依序立起（每片的轉軸寫在 SVG 的 style 裡） */
+  .is-intro .hc-illust .panel{animation:stRaise .4s var(--ease-out) calc(.55s + var(--i) * 70ms) both}
+  /* A-3 拱門：從底部往上拉起 */
+  .is-intro #st-arch-big{transform-origin:453px 383px;animation:stRaise .5s var(--ease-out) .7s both}
+  .is-intro #st-arch-yellow{transform-origin:425.5px 411px;animation:stRaise .5s var(--ease-out) .85s both}
+  /* A-4 階梯：由下往上一階一階放上去 */
+  .is-intro #st-stairs .step{animation:stStep .3s var(--ease-out) calc(1s + var(--i) * 60ms) both}
+  .is-intro #st-stairs-front .step{animation:stStep .3s var(--ease-out) calc(1.03s + var(--i) * 60ms) both}
+  /* A-5 軌道從左畫到右，燈具跟著出現 */
+  .is-intro #st-track{transform-origin:182px 5px;animation:stTrack .4s var(--ease-out) 1.4s both}
+  .is-intro #st-lamps-l,.is-intro #st-light-l .lit-head{animation:stFade .25s var(--ease-out) 1.45s both}
+  .is-intro #st-lamps-r,.is-intro #st-light-r .lit-head{animation:stFade .25s var(--ease-out) 1.62s both}
+  /* A-6 亮燈：燈頭轉黃、光束從燈頭往下伸出、地上的光圈出現。左燈 1.70 秒、右燈 1.95 秒 */
+  #st-light-l .beam{transform-origin:252.3px 57.1px}
+  #st-light-r .beam{transform-origin:614.7px 185.6px}
+  .is-intro #st-light-l .glow{animation:stFade .25s var(--ease-out) 1.7s both}
+  .is-intro #st-light-r .glow{animation:stFade .25s var(--ease-out) 1.95s both}
+  .is-intro #st-light-l .beam{animation:stBeamL .5s var(--ease-out) 1.7s both}
+  .is-intro #st-light-r .beam{animation:stBeamR .5s var(--ease-out) 1.95s both}
+  .is-intro #st-light-l .pool{animation:stFade .4s var(--ease-out) 2s both}
+  .is-intro #st-light-r .pool{animation:stFade .4s var(--ease-out) 2.25s both}
+  /* A-6 標題：字裡的照片跟著燈從暗變亮（35% → 約 55% → 100%），結束時拿掉 filter。
+     B 標題照片 13.5 秒內極慢地上下漂移一次，回到原位 */
+  .is-intro .hc-title{animation:stTitleLight .75s var(--ease-out) 1.7s both,stTitleDrift 13.5s ease-in-out 2.45s both}
+  /* B 燈光擺動：以燈頭為軸 ±6°，一個來回 9 秒，擺 1.5 個來回後停在正中間。兩盞往相反方向擺 */
+  #st-light-l{transform-origin:247px 41.5px}
+  #st-light-r{transform-origin:623.5px 171.7px}
+  .is-intro #st-light-l{animation:stSwayL 9s linear 2.45s 1.5 both}
+  .is-intro #st-light-r{animation:stSwayR 9s linear 2.45s 1.5 both}
+  /* B 暫停：滑鼠移到插畫上時，擺動和漂移暫停，移開後繼續（和 Logo 跑馬燈相同的做法） */
+  .is-intro .hc-illust:hover #st-light-l,.is-intro .hc-illust:hover #st-light-r,.is-intro .hc-illust:hover ~ .hc-title{animation-play-state:paused}
+}
+@keyframes stPop{from{opacity:0;transform:scale(.9)}}
+@keyframes stRaise{0%{opacity:0;transform:scaleY(.02)}30%{opacity:1}100%{transform:none}}
+@keyframes stStep{from{opacity:0;transform:translateY(-10px)}}
+@keyframes stFade{from{opacity:0}}
+@keyframes stTrack{from{transform:rotate(19.07deg) scaleX(0) rotate(-19.07deg)}to{transform:rotate(19.07deg) scaleX(1) rotate(-19.07deg)}}
+@keyframes stBeamL{from{opacity:.2;transform:rotate(24deg) scaleY(0) rotate(-24deg)}to{transform:rotate(24deg) scaleY(1) rotate(-24deg)}}
+@keyframes stBeamR{from{opacity:.2;transform:rotate(-27deg) scaleY(0) rotate(27deg)}to{transform:rotate(-27deg) scaleY(1) rotate(27deg)}}
+@keyframes stTitleLight{0%{filter:brightness(.35)}33.3%{filter:brightness(.55)}100%{filter:none}}
+@keyframes stTitleDrift{0%,100%{background-position:50% 42%}50%{background-position:50% 34%}}
+@keyframes stSwayL{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.61,1,.88,1)}25%{transform:rotate(-6deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}75%{transform:rotate(6deg);animation-timing-function:cubic-bezier(.12,0,.39,0)}100%{transform:rotate(0)}}
+@keyframes stSwayR{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.61,1,.88,1)}25%{transform:rotate(6deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}75%{transform:rotate(-6deg);animation-timing-function:cubic-bezier(.12,0,.39,0)}100%{transform:rotate(0)}}
     @media(max-width:1350px){.main-nav{gap:26px}.header-cta{margin-left:8px}.hero-body{font-size:18px}.hero-kicker{font-size:15px}.hero-kicker b{margin-inline:10px}.hero-subtitle{font-size:21px}.hero-actions{gap:30px}.filters{margin-right:60px}.services h2{font-size:4.5vw}.about h2{font-size:3.82vw}.service-row h3{font-size:31px}.service-row p{font-size:16px}.service-intro,.about p:not(.eyebrow){font-size:19px}.contact h2{font-size:4.7vw}.site-footer{flex-wrap:wrap;gap:20px;padding-block:28px}.footer-nav{gap:24px}.footer-line{margin-left:0}.site-footer .brand{width:210px}.copyright{font-size:13px}}
     @media(max-width:1100px){.header-inner{gap:20px}.brand{width:210px}.main-nav{gap:18px;font-size:15px}.header-cta{font-size:16px;min-width:116px;padding-inline:16px}.hero-subtitle{font-size:19px}.hero-body{font-size:17px}.hero-actions{gap:24px;margin-top:38px}.hero-actions .yellow-button{min-width:185px;font-size:17px;padding-inline:20px}.hero-actions .text-link{font-size:17px}.hero-kicker{white-space:normal;max-width:380px;line-height:1.8}.hero-kicker b{margin-inline:5px}.disciplines{font-size:15px;gap:0}.disciplines span{gap:8px}.section-heading h2{font-size:60px}.filters{margin-right:0;gap:26px;font-size:16px}.work-row{gap:20px;min-height:145px}.project-copy h3{font-size:30px}.project-type{font-size:14px;gap:9px}.project-type:before{width:11px;flex-basis:11px}.project-scope{font-size:15px}.service-row{grid-template-columns:65px 1fr}.service-row h3{font-size:28px}.services{padding-bottom:100px}.about p:not(.eyebrow){font-size:17px;margin-top:30px}.process li{font-size:18px;gap:18px}.social-details{column-gap:20px}.contact-details dt,.contact-details dd{font-size:16px}.contact-details div div{gap:12px}.email-detail{gap:16px}.contact h2{margin-top:45px}}
     @media(max-width:900px){html{scroll-padding-top:92px}.header-inner{height:75px}.brand{width:220px}.menu-toggle{display:block;margin-left:auto}.header-cta{margin-left:0}.main-nav{display:none;position:absolute;top:76px;left:0;right:0;padding:20px var(--gutter);background:#fff;border-bottom:1px solid var(--ink);margin:0;box-shadow:0 6px 0 #22343a08}.main-nav.is-open{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px}.main-nav a{padding-block:10px}.hero-kicker{max-width:none;font-size:16px}.hero-subtitle{font-size:23px}.hero-body{font-size:19px}.hero-actions{margin-top:30px;gap:35px}.disciplines{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;padding-block:22px;font-size:16px}.works{padding-top:55px;padding-bottom:65px}.section-heading h2{font-size:56px}.section-heading{align-items:flex-start;flex-direction:column;gap:18px;margin-bottom:32px}.filters{gap:30px;margin-bottom:0}.works-grid{grid-template-columns:1fr;gap:40px}.featured-photo{aspect-ratio:650/428}.project-copy h3{font-size:32px}.project-type{font-size:16px}.project-scope{font-size:17px}.work-list{gap:20px}.work-row{grid-template-columns:38.45% 1fr;gap:26px;padding-bottom:20px}.work-row .project-copy{padding-top:4px}.all-projects{margin-top:28px}.services{grid-template-columns:1fr;padding-top:38px;padding-bottom:72px}.services h2{font-size:48px;margin-top:24px}.services h2 br{display:none}.service-intro{margin-top:26px;font-size:19px}.service-list{padding-top:38px}.service-row{grid-template-columns:74px 1fr;min-height:130px;padding-block:13px 18px}.service-row h3{font-size:32px}.service-row p{font-size:18px}.about{grid-template-columns:1fr;gap:32px;padding-bottom:50px}.about h2{font-size:46px;margin-top:24px}.about p:not(.eyebrow){font-size:19px;margin-top:26px}.about-photo{max-width:100%}.process{grid-template-columns:1fr;padding-block:24px;gap:20px}.process ol{gap:30px 22px;grid-template-columns:1fr 1fr}.process li{font-size:20px;gap:24px}.contact{margin-top:60px;grid-template-columns:1fr;gap:32px;padding-top:32px;padding-bottom:45px}.contact h2{font-size:54px;margin-top:24px}.contact-details{margin-top:26px}.contact-details dt,.contact-details dd{font-size:18px}.social-details{gap:30px}.contact-details div div{gap:20px}.email-detail{gap:30px}.site-footer{align-items:center;justify-content:space-between;gap:22px;padding-block:32px}.footer-nav{order:3;width:100%;margin:0;justify-content:flex-start;flex-wrap:wrap;gap:18px 32px}.copyright{order:4;width:100%}.site-footer .brand{width:238px}.footer-line{min-width:140px}}
@@ -147,7 +198,7 @@ a.text-link:hover{color:var(--green);border-color:var(--green)}
   .project-media img,.yellow-button:hover,.dark-button:hover,.dock-link:hover{transform:none!important}
   .section-heading::after{transform:none!important}
 }
-@media print{.contact-dock{display:none}.reveal-ready{opacity:1;transform:none}.section-heading::after{transform:none}}
+@media print{.contact-dock{display:none}.reveal-ready{opacity:1;transform:none}.section-heading::after{transform:none}.is-intro .hc-illust *,.is-intro .hc-title{animation:none!important}}
 
 /* ===== 作品列表頁（/works/）：沿用首頁「精選現場」的顏色、字體與線條 ===== */
 .breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:0;margin:0 0 6px;padding:0;font-size:15px;line-height:1.6;color:var(--muted)}

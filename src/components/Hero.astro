@@ -7,11 +7,11 @@
 //   3. .hc-end 穿進照片後的文字（開始時透明，鍵盤與螢幕閱讀器碰不到）
 // 捲動動畫由下方程式加上 .is-scrolly 後才啟動；關掉動畫或沒有 JavaScript 時，只顯示靜態的開場畫面。
 // 文字可在後台「首頁內容 > 主視覺／四大能力」修改。大標題不套用後台樣式（會蓋掉照片填字）。
-import { img } from '../lib/paths.js';
 import { home, site, newTab } from '../lib/site-content';
 import Txt from './Txt.astro';
 import { picture } from '../lib/images';
 import { heroTitleLines } from '../lib/hero-title.js';
+import StageIllustration from './StageIllustration.astro';
 const h = home.hero;
 // 主視覺照片：後台可抽換，網站產生時自動壓縮。滿版顯示，所以 sizes 是整個螢幕寬
 const photo = await picture(h.photo.image, '100vw');
@@ -27,7 +27,7 @@ const accents = ['var(--coral)', 'var(--sky)', 'var(--lavender)', 'var(--yellow)
       <img src={photo.src} srcset={photo.srcset} sizes="100vw" alt={h.photo.alt} width={photo.width} height={photo.height} fetchpriority="high">
     </div>
     <div class="hc-intro">
-      <img class="hc-illust" src={img('stage-illustration.png')} alt="" aria-hidden="true" width="719" height="611">
+      <StageIllustration />
       <p class="hero-kicker">{h.kicker.map((k, i) => (i > 0 ? <Fragment><b>／</b><Txt value={k} /></Fragment> : <Txt value={k} />))}</p>
       <h1 id="hero-title" class="hc-title" style={`--hero-photo:url(${titlePhoto})`}>{titleLines.map((line) => <span class="hc-line" set:html={line} />)}</h1>
       <div class="hc-low">
@@ -45,6 +45,14 @@ const accents = ['var(--coral)', 'var(--sky)', 'var(--lavender)', 'var(--yellow)
     <p class="hc-hint" aria-hidden="true">往下捲動，走進現場<i></i></p>
   </div>
 </section>
+<script is:inline>
+  // 主視覺開場動畫（版本二）：在畫面第一次出現前決定要不要播，避免「完整畫面閃一下又消失」。
+  // 只在頁面從最上面開始、而且訪客沒有開「減少動態效果」時播放；網址帶著區塊（例如 #works）時不播。
+  (function () {
+    var s = document.querySelector('.hero-c');
+    if (s && scrollY === 0 && (!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) s.classList.add('is-intro');
+  })();
+</script>
 <!-- 四大能力：深墨色滿版背景帶（區塊背景色收斂 方案 B，2026-12-03 Akira 定案）。照片穿過去之後直接接這條深色帶 -->
 <div class="section-band band-disciplines">
 <div class="shell">
@@ -153,9 +161,29 @@ const accents = ['var(--coral)', 'var(--sky)', 'var(--lavender)', 'var(--yellow)
       update();
     }
 
+    // ---------- 開場動畫（版本二）。CSS 在 global.css「主視覺開場動畫」 ----------
+    // 停止：拿掉 .is-intro，所有零件立刻回到結束畫面（搭好、燈亮著），不留過渡。
+    const finishIntro = () => section.classList.remove('is-intro');
+    function startIntro() {
+      section.classList.remove('is-intro');
+      void section.offsetWidth; // 讓動畫從頭開始
+      section.classList.add('is-intro');
+    }
+    // 開始捲動（或滾輪、觸控、按鍵）就停
+    addEventListener('scroll', () => { if (scrollY > 0) finishIntro(); }, { passive: true });
+    for (const type of ['wheel', 'touchstart', 'keydown']) addEventListener(type, finishIntro, { passive: true });
+    // 自動停止：光束擺動播完就拿掉 class（滑鼠暫停過也會順延）
+    section.querySelector('#st-light-l')?.addEventListener('animationend', (e) => { if (e.animationName === 'stSwayL') finishIntro(); });
+    // 從瀏覽器快取回到這一頁（上一頁）：停在最上面就重播，否則顯示結束畫面
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      if (scrollY === 0 && !motion.matches) startIntro(); else finishIntro();
+    });
+    if (scrollY > 0) finishIntro(); // 這段程式執行前訪客已經捲動了
+
     const titlePhoto = title.style.getPropertyValue('--hero-photo');
     setMode();
-    motion.addEventListener('change', setMode);
+    motion.addEventListener('change', () => { finishIntro(); setMode(); });
     addEventListener('scroll', request, { passive: true });
     new ResizeObserver(() => { fit(); if (scrolly) update(); }).observe(stage);
     document.fonts?.ready.then(() => { fit(); if (scrolly) update(); });
